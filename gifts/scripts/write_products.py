@@ -504,7 +504,7 @@ holiday = json.loads((HERE / "holiday_picks.json").read_text())
 products += holiday["products"]
 for g in holiday["guides"]:
     ids = [pid for pid, _why in g["picks"]]
-    guides.append({"slug": g["slug"], "title": g["title"], "dek": g["dek"], "products": ids, "seo": {
+    guides.append({"slug": g["slug"], "title": g["title"], "dek": g["dek"], "products": ids, **({"updated": g["updated"]} if g.get("updated") else {}), "seo": {
         "keyword": g["keyword"], "seoTitle": g["seoTitle"], "metaDescription": g["metaDescription"],
         "intro": g["intro"], "picks": [{"id": pid, "why": why} for pid, why in g["picks"]],
         "faq": [{"q": q, "a": a} for q, a in g["faq"]], "related": g["related"]}})

@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Privacy · The Gate of Nyandor</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#050918">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#050918" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="../assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin />
 <!-- GA4: page analytics; no personal messages sent as event parameters. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JBHFFS61Y3"></script>
 <script>
@@ -11,17 +15,80 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('js',new Date());gtag('config','G-JBHFFS61Y3');
 </script>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#132654,#050918 70%);color:#ece6d6;font:18px/1.6 Georgia,serif}
-main{max-width:740px;margin:0 auto;padding:48px 22px 100px}h1{color:#f3dca0;font-size:clamp(2rem,5vw,3.5rem);font-weight:400;line-height:1.1}
-h2{color:#e5bd5c;font-size:1.4rem;font-weight:400;margin-top:2.5rem}a{color:#e5bd5c}small{color:#b5bbcd}p{margin:1rem 0}
-</style></head><body><main>
-<p><a href="../">← The Gate of Nyandor</a></p>
-<h1>Privacy</h1><small>Last updated November 8, 2026</small>
-<p>This site uses Google Analytics 4 to understand website visits, traffic sources, and outbound clicks to books or other websites. Google Analytics may set analytics cookies and process browser and device information, approximate location, and pseudonymous identifiers. We do not use Google Analytics for personalized advertising, and we do not send visitor-entered text or private messages as analytics events.</p>
-<h2>Your choices</h2>
-<p>You can limit or block analytics cookies using your browser privacy controls or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. Google explains its data practices in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
-<h2>Other websites</h2>
-<p>Links to booksellers and other external services take you to websites with their own privacy policies.</p>
-<h2>Questions</h2>
-<p>Email <a href="mailto:thegateofnyandor@gmail.com">thegateofnyandor@gmail.com</a>.</p>
-</main></body></html>
+@font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebgaramond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebgaramond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+:root{
+  --night:#050918;--night2:#0b1536;--deep:#142a63;
+  --text:#ece6d6;--muted:#a3abc6;--gold:#e5bd5c;--gold-soft:#f3dca0;
+  --line:rgba(229,189,92,.22);
+  --book:"EB Garamond",Garamond,Georgia,serif;
+  --sans:"Helvetica Neue",Arial,Helvetica,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:400 20px/1.65 var(--book);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse 120% 80% at 50% 20%,var(--deep) 0,var(--night2) 38%,var(--night) 76%) fixed,var(--night)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vp-nav{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;white-space:nowrap;
+  background:rgba(8,10,22,.62);border:1px solid rgba(229,189,92,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.vp-nav a{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#d9d3c3;padding:10px 14px;border-radius:999px;transition:background .25s,color .25s}
+.vp-nav a:hover{background:rgba(229,189,92,.12);color:var(--gold-soft)}
+.vp-nav .vp-brand{font:italic 400 17px/1 var(--book);letter-spacing:0;text-transform:none;color:var(--gold-soft);padding:8px 14px 9px}
+.vp-nav .vp-cta{background:var(--gold);color:var(--night);margin-left:4px}
+.vp-nav .vp-cta:hover{background:var(--gold-soft);color:var(--night)}
+main{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:110px 20px 64px}
+.card{background:linear-gradient(180deg,rgba(5,7,18,.88),rgba(5,7,18,.8));border:1px solid var(--line);border-radius:14px;
+  padding:clamp(28px,5vw,48px);box-shadow:0 28px 80px rgba(0,0,0,.6)}
+.label{font:600 12px/1.6 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+h1{color:#f7f1e2;font:400 clamp(2.2rem,5vw,3.4rem)/1.08 var(--book);margin:0 0 8px}
+small{display:block;font:italic 18px/1.4 var(--book);color:var(--muted);margin-bottom:26px}
+h2{color:var(--gold-soft);font:400 1.65rem/1.2 var(--book);margin:2.2rem 0 .6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+a{color:var(--gold-soft);text-underline-offset:3px}
+a:hover{color:var(--gold)}
+p{margin:0 0 1rem;color:#ddd7c8}
+footer{position:relative;z-index:1;text-align:center;padding:24px 16px 48px;font:15px/1.6 var(--sans);color:#6f7792}
+footer .press{font:italic 17px/1.5 var(--book);margin:0 0 6px}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="vp-nav" aria-label="Site navigation">
+  <a class="vp-brand" href="../">The Gate of Nyandor</a>
+  <a class="vp-cta" href="../">Enter the Gate</a>
+</nav>
+<main>
+  <article class="card">
+    <p class="label">The Gate of Nyandor</p>
+    <h1>Privacy</h1>
+    <small>Last updated November 8, 2026</small>
+    <p>This site uses Google Analytics 4 to understand website visits, traffic sources, and outbound clicks to books or other websites. Google Analytics may set analytics cookies and process browser and device information, approximate location, and pseudonymous identifiers. We do not use Google Analytics for personalized advertising, and we do not send visitor-entered text or private messages as analytics events.</p>
+    <h2>Your choices</h2>
+    <p>You can limit or block analytics cookies using your browser privacy controls or the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>. Google explains its data practices in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+    <h2>Other websites</h2>
+    <p>Links to booksellers and other external services take you to websites with their own privacy policies.</p>
+    <h2>Questions</h2>
+    <p>Email <a href="mailto:thegateofnyandor@gmail.com">thegateofnyandor@gmail.com</a>.</p>
+  </article>
+</main>
+<footer>
+  <p class="press">Hornblower Press · 41 Ink Street, Lower Commerce, Faelspire</p>
+  <p style="margin:0">© 2026 Patrick Christell · The Gate of Nyandor™</p>
+</footer>
+<script>
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var c=document.getElementById('sky'),x=c.getContext('2d'),stars=[],w=0,h=0,dpr=1;
+  function fit(){dpr=Math.min(window.devicePixelRatio||1,2);w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr;
+    var n=Math.min(180,Math.round(innerWidth*innerHeight/8500));stars=[];
+    for(var i=0;i<n;i++){var z=Math.random();stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,z:z,r:.4+z*1.2,o:.25+z*.55,p:Math.random()*6.283,tw:.0005+Math.random()*.0012,vy:-(.04+z*.12)});}}
+  function draw(t){requestAnimationFrame(draw);if(document.hidden)return;x.clearRect(0,0,w,h);
+    for(var i=0;i<stars.length;i++){var s=stars[i];s.y+=s.vy;if(s.y<-4){s.y=innerHeight+4;s.x=Math.random()*innerWidth;}
+      x.globalAlpha=s.o*(.65+.35*Math.sin(t*s.tw+s.p));x.fillStyle=s.z>.78?'#f6e7c2':'#dde5ff';var rr=s.r*dpr;x.fillRect(s.x*dpr-rr,s.y*dpr-rr,rr*2,rr*2);}
+    x.globalAlpha=1;}
+  fit();addEventListener('resize',fit);requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

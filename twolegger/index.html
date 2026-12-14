@@ -29,36 +29,92 @@
 <meta name="robots" content="noindex" />
 <meta name="theme-color" content="#050918" />
 <link rel="preload" href="../assets/first-era.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="../assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-<link rel="preload" href="../assets/voyd-pair-1395.webp" as="image" />
 <style>
-@font-face{font-family:"Anton";src:url(../assets/fonts/anton.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebgaramond.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebgaramond-italic.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
 @font-face{font-family:"Nyandor First Era";src:url(../assets/first-era.woff2) format("woff2");font-display:block}
 :root{
   --night:#050918;--night2:#0b1536;--deep:#142a63;
   --text:#ece6d6;--muted:#a3abc6;--gold:#e5bd5c;--gold-soft:#f3dca0;--copper:#d98a5f;
+  --paper:#efe7d2;--paper-ink:#2a2318;
   --line:rgba(229,189,92,.22);
   --book:"EB Garamond",Garamond,Georgia,serif;
   --sans:"Helvetica Neue",Arial,Helvetica,sans-serif;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{color-scheme:dark;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--text);font:400 20px/1.6 var(--book);-webkit-font-smoothing:antialiased;
   background:radial-gradient(ellipse 120% 80% at 50% 32%,var(--deep) 0,var(--night2) 36%,var(--night) 74%) fixed,var(--night);
   overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.cave{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6vh 0 4vh;position:relative}
-.cave .line{max-width:32ch;margin:0 auto 18px;font-size:clamp(21px,3vw,27px);line-height:1.45;color:#efe8d6;font-style:italic;opacity:0;transition:opacity 1.2s ease}
+
+/* Fixed living background: sky, pipe smoke, and the WebGL Voyd portal */
+#sky,#smoke{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.vp-void{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.78;transition:opacity 1.2s ease;
+  background:radial-gradient(ellipse 70% 55% at 50% 44%,rgba(20,42,99,0) 0,rgba(5,9,24,.55) 60%,rgba(3,4,10,.92) 100%)}
+body:not(.telling) .vp-void{opacity:.48}
+.vp-portal{position:absolute;left:50%;top:42%;width:min(106vmin,900px);aspect-ratio:1;
+  transform:translate(-50%,-50%);will-change:transform;pointer-events:none}
+.vp-portal img{position:absolute;inset:0;width:100%;height:100%;max-width:none;user-select:none}
+.vp-ring{animation:vpspin 140s linear infinite;filter:brightness(1.1) contrast(1.08)}
+.vp-back{transform:scale(1.16) scaleX(-1);opacity:.4;filter:blur(1.5px) brightness(.9) sepia(.35) hue-rotate(185deg) saturate(2.2);animation:vpspinr 95s linear infinite;mix-blend-mode:screen}
+.vp-glow{transform:scale(1.04);opacity:.5;filter:blur(26px) sepia(1) saturate(5) hue-rotate(-12deg) brightness(1.1);mix-blend-mode:screen;animation:vpbreathe 6s ease-in-out infinite}
+.vp-core{position:absolute;left:50%;top:49.6%;width:45.5%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#000 0,#000 62%,rgba(0,0,0,.85) 72%,rgba(0,0,0,0) 76%)}
+.vp-gl{position:absolute;left:-18%;top:-18%;width:136%;height:136%;opacity:0;transition:opacity 1.2s ease}
+.vp-portal.gl .vp-gl{opacity:1}
+.vp-portal.gl .vp-ring,.vp-portal.gl .vp-back,.vp-portal.gl .vp-core{opacity:0;transition:opacity 1.2s ease}
+.vp-portal.gl-only img,.vp-portal.gl-only .vp-core{display:none}
+.vp-eyes{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:3/2;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity 1.5s ease}
+.vp-eyes.show{opacity:.9}
+.vp-eyes img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.vp-eyes img.e-open{opacity:1}
+.vp-eyes.blink .e-open{animation:cbOpen .95s ease both}
+.vp-eyes.blink .e-half{animation:cbHalf .95s ease both}
+.vp-eyes.blink .e-closed{animation:cbClosed .95s ease both}
+.vp-portal.gl-only .vp-eyes img{display:block}
+@keyframes vpspin{to{transform:rotate(360deg)}}
+@keyframes vpspinr{from{transform:scale(1.16) scaleX(-1) rotate(0)}to{transform:scale(1.16) scaleX(-1) rotate(-360deg)}}
+@keyframes vpbreathe{0%,100%{opacity:.32}50%{opacity:.65}}
+@keyframes cbOpen{0%,10%{opacity:1}30%,70%{opacity:0}90%,100%{opacity:1}}
+@keyframes cbHalf{0%{opacity:0}15%{opacity:1}30%{opacity:0}70%{opacity:0}85%{opacity:1}100%{opacity:0}}
+@keyframes cbClosed{0%,25%{opacity:0}40%,60%{opacity:1}75%,100%{opacity:0}}
+
+/* Floating return pill */
+.vp-nav{position:fixed;z-index:20;top:max(14px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;white-space:nowrap;
+  background:rgba(8,10,22,.62);border:1px solid rgba(229,189,92,.22);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
+.vp-nav a{font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:#d9d3c3;padding:10px 14px;border-radius:999px;transition:background .25s,color .25s}
+.vp-nav a:hover{background:rgba(229,189,92,.12);color:var(--gold-soft)}
+.vp-nav .vp-brand{font:italic 400 17px/1 var(--book);letter-spacing:0;text-transform:none;color:var(--gold-soft);padding:8px 14px 9px}
+.vp-nav .vp-cta{background:var(--gold);color:var(--night);margin-left:4px}
+.vp-nav .vp-cta:hover{background:var(--gold-soft);color:var(--night)}
+@media (max-width:520px){.vp-nav .vp-wide{display:none}.vp-nav a{padding:9px 10px;font-size:10.5px;letter-spacing:.14em}.vp-nav .vp-brand{font-size:15px}}
+
+/* First Era claw-scratch typing */
+[data-scratch] .s{color:var(--gold);opacity:.75}
+.gh{visibility:hidden}
+.s.fe{font-family:"Nyandor First Era",var(--book);font-style:normal}
+.tc{position:relative}
+.tc.cl{color:transparent}
+.tc.cl::after{content:attr(data-c);position:absolute;left:50%;top:0;transform:translateX(-50%);font-family:"Nyandor First Era",var(--book);font-style:normal;font-weight:400;letter-spacing:0;color:var(--gold);opacity:.78}
+
+/* C.A.T.'s cave */
+.cave{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:86px 0 40px;position:relative}
+.cave .line{max-width:32ch;margin:0 auto 18px;font-size:clamp(21px,3vw,27px);line-height:1.45;color:#efe8d6;font-style:italic;opacity:0;transition:opacity 1.2s ease;text-shadow:0 2px 18px rgba(0,0,0,.9)}
 .cave .line.on{opacity:1}
-.cave .line.big{font-size:clamp(2.4rem,7.5vw,4.2rem);line-height:1.05;color:var(--gold-soft);margin-bottom:22px}
+.cave .line.big{font-size:clamp(2.4rem,7.5vw,4.2rem);line-height:1.05;color:var(--gold-soft);margin-bottom:22px;text-shadow:0 0 34px rgba(229,189,92,.3),0 4px 28px rgba(0,0,0,.95)}
 .cave .line.cat{max-width:none;font-style:normal;font:600 13px/1.7 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
 .skip{display:block;margin:0 auto 22px;background:none;border:0;color:#8f97b3;font:600 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;cursor:pointer;padding:10px;z-index:3}
 .skip:hover{color:var(--gold-soft)}
+
+/* Four carved 3D dice */
 .table{display:none;gap:clamp(14px,4vw,30px);justify-content:center;margin:18px auto 6px;opacity:0;transition:opacity 1s ease;perspective:900px}
 .table.on{display:flex;opacity:1}
 .die{width:clamp(64px,17vw,92px);text-align:center;position:relative}
@@ -89,66 +145,63 @@ a{color:inherit}
 .cave .descend.on{display:inline-flex}
 .descend b{font-size:20px;line-height:1;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(4px)}}
-.gate{opacity:1;transition:opacity 1.2s ease}
+
+.gate{opacity:1;transition:opacity 1.2s ease;padding-top:20px}
 body.telling .gate{opacity:0;pointer-events:none;height:0;overflow:hidden}
-main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:clamp(34px,7vw,70px) 16px 56px;text-align:center}
+main{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:clamp(34px,7vw,70px) 16px 56px;text-align:center}
 
 /* C.A.T.'s greeting */
-.folio{font:600 13px/1.5 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--gold);opacity:.85;margin:0 0 6px}
-.telling{font:italic 18px/1.4 var(--book);color:var(--muted);margin:0 0 clamp(22px,4vw,34px);letter-spacing:.04em}
-.greet{font:400 clamp(2.6rem,8vw,4.4rem)/1 var(--book);font-style:italic;color:var(--gold-soft);margin:0 0 14px}
-.charge{max-width:30ch;margin:0 auto clamp(30px,5vw,46px);font-size:clamp(20px,2.8vw,25px);line-height:1.45;color:#efe8d6}
-h1{font:400 clamp(1.9rem,5.6vw,3.1rem)/1.1 var(--book);margin:0 auto 6px;color:#f7f1e2;text-wrap:balance}
+.greet{font:400 clamp(2.6rem,8vw,4.4rem)/1 var(--book);font-style:italic;color:var(--gold-soft);margin:0 0 14px;text-shadow:0 0 30px rgba(229,189,92,.28),0 4px 24px rgba(0,0,0,.9)}
+.charge{max-width:32ch;margin:0 auto clamp(30px,5vw,44px);font-size:clamp(20px,2.8vw,25px);line-height:1.45;color:#efe8d6;text-shadow:0 2px 16px rgba(0,0,0,.9)}
+h1{font:400 clamp(2rem,5.6vw,3.3rem)/1.08 var(--book);margin:0 auto 6px;color:#f7f1e2;text-wrap:balance;text-shadow:0 4px 28px rgba(0,0,0,.9)}
 h1 em{color:var(--gold-soft)}
-.ask{font-style:italic;color:var(--muted);font-size:clamp(19px,2.6vw,23px);margin:0 0 clamp(22px,4vw,36px)}
-[data-scratch] .s{color:var(--gold);opacity:.75}
-.gh{visibility:hidden}
-.s.fe{font-family:"Nyandor First Era",var(--book);font-style:normal}
+.ask{font-style:italic;color:var(--muted);font-size:clamp(19px,2.6vw,23px);margin:0 0 clamp(26px,4vw,40px)}
 
-/* The two covers meeting at the Voyd. Each half is one timestream. */
-.portal{position:relative;width:min(100%,760px);margin:0 auto;aspect-ratio:1395/1114;
-  filter:drop-shadow(0 30px 90px rgba(0,0,0,.65))}
-.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;border:0;padding:0;margin:0;background:none;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;transition:opacity 1.2s ease,filter 1.2s ease,transform 1.2s ease}
-.half img{display:block;width:200%;max-width:none;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none}
-.half.one{left:0;border-radius:6px 0 0 6px}
-.half.two{right:0;border-radius:0 6px 6px 0}
-.half.two img{margin-left:-100%}
-.half:hover,.half:focus-visible{filter:brightness(1.12)}
-.portal.chosen .half{cursor:default}
-.portal.chosen .half:not(.picked){opacity:.12;filter:grayscale(.7) blur(1px)}
-.portal.chosen .half.picked{filter:brightness(1.08)}
-.portal.chosen .half.one.picked{transform:translateX(-1.5%)}
-.portal.chosen .half.two.picked{transform:translateX(1.5%)}
-.portal.newcomer .half{filter:brightness(.8)}
-.voyd{position:absolute;left:50%;top:39.2%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  pointer-events:none;box-shadow:0 0 40px 8px rgba(160,180,255,.14);animation:breathe 7s ease-in-out infinite;transition:opacity 1.2s ease}
-@keyframes breathe{0%,100%{box-shadow:0 0 34px 4px rgba(160,180,255,.10)}50%{box-shadow:0 0 80px 22px rgba(175,195,255,.30)}}
-.portal.chosen .voyd{opacity:.35}
-#drain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.labels{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(100%,760px);margin:18px auto 0;transition:opacity 1s ease}
-.labels button{border:0;background:none;color:var(--text);font:inherit;cursor:pointer;padding:8px 4px;line-height:1.35}
-.labels b{display:block;font:600 13px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-bottom:6px}
-.labels .l1 b{color:var(--gold)} .labels .l2 b{color:var(--copper)}
-.labels span{font-style:italic;font-size:clamp(18px,2.4vw,21px);color:#d9d4c6}
-.portal.chosen ~ .labels{opacity:0;pointer-events:none;height:0;margin:0;overflow:hidden}
-.third{margin:clamp(22px,4vw,34px) auto 0;max-width:34ch}
+/* The two 3D tilting book doors */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,44px);max-width:860px;margin:0 auto}
+.choice{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;font:inherit;color:inherit;
+  background:linear-gradient(180deg,rgba(5,7,18,.84),rgba(5,7,18,.74));border:1px solid rgba(229,189,92,.2);border-radius:14px;
+  padding:clamp(22px,3vw,34px) clamp(18px,2.6vw,28px);box-shadow:0 24px 60px rgba(0,0,0,.55);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .45s,opacity .6s,filter .6s}
+.choice .cov{display:block;width:min(220px,64%);aspect-ratio:697/1114;margin:0 auto 22px;border-radius:5px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 1px rgba(229,189,92,.2);transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.choice.one .cov{transform:perspective(1000px) rotateY(-9deg) rotateX(3deg)}
+.choice.two .cov{transform:perspective(1000px) rotateY(9deg) rotateX(3deg)}
+.choice:hover .cov,.choice:focus-visible .cov,.choice.picked .cov{transform:perspective(1000px) rotateY(0) rotateX(0)}
+.choice.one:hover,.choice.one.picked{border-color:rgba(229,189,92,.65);box-shadow:0 26px 70px rgba(0,0,0,.65),0 0 42px rgba(229,189,92,.22)}
+.choice.two:hover,.choice.two.picked{border-color:rgba(217,138,95,.65);box-shadow:0 26px 70px rgba(0,0,0,.65),0 0 42px rgba(217,138,95,.22)}
+.choice .tag{font:600 12px/1.4 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:0 0 8px}
+.choice.one .tag{color:var(--gold)} .choice.two .tag{color:var(--copper)}
+.choice b{display:block;font:400 clamp(1.55rem,3vw,2.05rem)/1.08 var(--book);color:#f7f1e2;margin:0 0 8px}
+.choice span{font-style:italic;font-size:clamp(18px,2.2vw,20px);color:#d9d4c6;max-width:26ch}
+.choices.chosen .choice:not(.picked){opacity:.26;filter:grayscale(.55);transform:scale(.96)}
+.choices.chosen .choice.picked{transform:translateY(-4px)}
+.choices.newcomer .choice{opacity:.55}
+@media (max-width:680px){.choices{grid-template-columns:1fr;max-width:420px}.choice .cov{width:min(190px,58%)}}
+
+.third{margin:clamp(24px,4vw,36px) auto 0;max-width:34ch}
 .third button{background:none;border:0;cursor:pointer;color:var(--muted);font:italic clamp(20px,2.6vw,23px)/1.4 var(--book);padding:6px 10px}
 .third button b{display:block;font:600 13px/1.4 var(--sans);font-style:normal;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-soft);margin-top:4px}
 .third button:hover b{color:var(--gold)}
-.portal.chosen ~ .third{display:none}
 
-/* Claw marks: the oldest writing in Nyandor */
-.claw{display:block;width:34px;height:40px;margin:0 auto 18px;opacity:.7}
+/* Particulate beam connecting chosen book to its sequel stream */
+.beam-wrap{position:relative;height:0;overflow:hidden;transition:height .6s ease}
+.beam-wrap.on{height:130px}
+.beam-wrap canvas{display:block;width:100%;height:130px;pointer-events:none}
 
-/* A timestream, revealed after the choice. */
-.stream{display:none;max-width:640px;margin:clamp(30px,6vw,56px) auto 0;text-align:left;opacity:0;transition:opacity 1.4s ease .3s}
+/* Claw marks */
+.claw{display:block;width:34px;height:40px;margin:0 auto 18px;opacity:.75}
+
+/* Revealed timestream panel */
+.stream{display:none;max-width:680px;margin:0 auto;text-align:left;opacity:0;transition:opacity 1.2s ease .15s;
+  background:linear-gradient(180deg,rgba(5,7,18,.88),rgba(5,7,18,.82));border:1px solid rgba(229,189,92,.18);border-radius:14px;
+  padding:clamp(28px,4.5vw,48px) clamp(20px,4vw,42px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .stream.open{display:block}
 .stream.shown{opacity:1}
-.stream h2{font:400 clamp(1.7rem,4.6vw,2.4rem)/1.15 var(--book);text-align:center;margin:0 0 6px;color:#f7f1e2}
+.stream h2{font:400 clamp(1.9rem,4.6vw,2.6rem)/1.12 var(--book);text-align:center;margin:0 0 6px;color:#f7f1e2}
 .stream .sub{text-align:center;font:600 13px/1.5 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:0 0 30px}
 #one .sub{color:var(--gold)} #two .sub{color:var(--copper)} #zero .sub{color:var(--muted)}
-blockquote{margin:0 0 40px;padding:0 0 0 22px;border-left:2px solid var(--line);font-style:italic;font-size:clamp(19px,2.5vw,22px);color:#e9e1cc}
+blockquote{margin:0 0 36px;padding:0 0 0 22px;border-left:2px solid var(--line);font-style:italic;font-size:clamp(19px,2.5vw,22px);color:#e9e1cc}
 blockquote cite{display:block;margin-top:10px;font:600 13px/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;font-style:normal;color:var(--muted)}
 .unmade p{margin:0 0 6px;font-size:clamp(20px,2.7vw,24px);text-align:center;color:#efe8d6}
 .unmade{margin:0 0 30px}
@@ -156,6 +209,22 @@ blockquote cite{display:block;margin-top:10px;font:600 13px/1.4 var(--sans);lett
 .step{padding:26px 0;border-top:1px solid var(--line)}
 .step h3{font:600 14px/1.45 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
 .step p{margin:0 0 16px;color:#ddd7c8}
+
+/* Sequel card inside Step II */
+.seq-card{position:relative;isolation:isolate;display:grid;grid-template-columns:138px 1fr;gap:22px;align-items:center;margin:18px 0 22px;
+  padding:18px;border-radius:10px;border:1px solid rgba(229,189,92,.22);background:rgba(5,9,24,.78);overflow:hidden}
+.seq-card .aura{position:absolute;inset:-20%;z-index:-2;background-position:center;background-size:cover;filter:blur(36px) saturate(1.4);opacity:.42;pointer-events:none}
+.seq-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,18,.35),rgba(5,7,18,.88) 45%);pointer-events:none}
+.seq-card .scov{border-radius:4px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 0 1px rgba(229,189,92,.25);
+  transform:perspective(800px) rotateY(-8deg) rotateX(2deg);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.seq-card:hover .scov{transform:perspective(800px) rotateY(0) rotateX(0)}
+.seq-card .slabel{font:600 11px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+#two .seq-card .slabel{color:var(--copper)}
+.seq-card h4{font:400 1.55rem/1.1 var(--book);color:#f7f1e2;margin:0 0 8px}
+.seq-card .shook{font:italic 18px/1.4 var(--book);color:var(--gold-soft);margin:0}
+#two .seq-card .shook{color:#f0b896}
+@media (max-width:540px){.seq-card{grid-template-columns:1fr;text-align:center}.seq-card .scov{width:150px;margin:0 auto}}
+
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-block;text-decoration:none;font:600 15px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;
   padding:15px 20px;border:1px solid var(--gold);color:var(--night);background:var(--gold);border-radius:2px;cursor:pointer;
@@ -188,28 +257,49 @@ footer a{color:#8f97b3}
 .press{font:italic 17px/1.5 var(--book);color:#6f7792;margin:0 0 10px}
 
 /* The glyph that leads down: no label, no explanation */
-.sigil{display:block;margin:0 auto 14px;background:none;border:0;padding:8px;cursor:pointer;opacity:.28;transition:opacity .6s}
-.sigil:hover,.sigil:focus-visible{opacity:.9}
+.sigil{display:block;margin:0 auto 14px;background:none;border:0;padding:8px;cursor:pointer;opacity:.32;transition:opacity .6s}
+.sigil:hover,.sigil:focus-visible{opacity:.95}
 .sigil svg{width:22px;height:26px;display:block}
 .sigil.stir{animation:stir 2.6s ease-in-out}
-@keyframes stir{0%,100%{opacity:.28}40%{opacity:.85}}
-.vale{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;
-  background:rgba(3,5,14,.92);backdrop-filter:blur(4px)}
+@keyframes stir{0%,100%{opacity:.32}40%{opacity:.92}}
+
+/* The Vale of Hidden Whispers — set as a real parchment leaf */
+.vale{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,5,14,.92);backdrop-filter:blur(6px)}
 .vale.open{display:flex}
-.vale .leaf{max-width:560px;max-height:88vh;overflow:auto;text-align:left;border:1px solid var(--line);padding:clamp(22px,5vw,40px);
-  background:radial-gradient(ellipse at 50% 0,#13204a 0,#070c20 70%)}
-.vale h2{font:400 clamp(1.5rem,4vw,2rem)/1.2 var(--book);font-style:italic;color:var(--gold-soft);margin:0 0 18px;text-align:center}
-.vale .cipher{font-size:19px;line-height:1.7;color:#efe8d6;margin:0 0 22px}
-.vale ol{margin:0;padding-left:1.2em;color:#d8d1c0;font-size:18px}
+.vale .leaf{position:relative;max-width:580px;width:100%;max-height:88vh;overflow:auto;text-align:left;
+  padding:clamp(34px,6vw,54px) clamp(26px,6vw,52px);color:var(--paper-ink);
+  background:var(--paper) url(../assets/parchment-sheet.webp) center/cover no-repeat;
+  box-shadow:0 30px 90px rgba(0,0,0,.85),inset 0 0 0 1px rgba(90,60,20,.28);border-radius:4px}
+.vale h2{font:400 clamp(1.7rem,4.4vw,2.3rem)/1.15 var(--book);font-style:italic;color:#4a2512;margin:0 0 18px;text-align:center}
+.vale .cipher{font-size:19.5px;line-height:1.7;color:#2a2318;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid rgba(90,60,20,.24)}
+.vale ol{margin:0;padding-left:1.25em;color:#342a1c;font-size:18px;line-height:1.55}
 .vale li{margin:0 0 10px}
-.vale li b{color:var(--gold)}
-.vale .close{display:block;margin:22px auto 0;background:none;border:1px solid var(--line);color:var(--muted);font:600 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.voyd,.sigil.stir,.descend b{animation:none}.half,.stream,.labels{transition:none}}
+.vale li b{color:#5b2f17}
+.vale .close{display:block;margin:26px auto 0;background:rgba(42,35,24,.08);border:1px solid rgba(90,60,20,.45);color:#3a2a16;
+  font:600 13px var(--sans);letter-spacing:.3em;text-transform:uppercase;padding:11px 18px;cursor:pointer;border-radius:2px}
+.vale .close:hover{background:rgba(90,60,20,.16)}
+@media (prefers-reduced-motion:reduce){.vp-ring,.vp-back,.vp-glow,.sigil.stir,.descend b{animation:none}.choice,.stream,.vp-void,.beam-wrap{transition:none}.vp-eyes{display:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="smoke" aria-hidden="true"></canvas>
+<div class="vp-void" id="vp-void" aria-hidden="true">
+  <div class="vp-portal" id="vp-portal">
+    <img class="vp-glow" src="../assets/voyd-rift.webp" alt="" />
+    <img class="vp-back" src="../assets/voyd-rift.webp" alt="" />
+    <img class="vp-ring" src="../assets/voyd-rift.webp" alt="" fetchpriority="high" />
+    <div class="vp-core"></div>
+    <canvas class="vp-gl" id="vp-gl" aria-hidden="true"></canvas>
+    <div class="vp-eyes" id="vp-eyes" aria-hidden="true">
+      <img class="e-closed" src="../assets/cat-face-closed.webp" alt="" decoding="async" />
+      <img class="e-half" src="../assets/cat-face-half.webp" alt="" decoding="async" />
+      <img class="e-open" src="../assets/cat-face-open.webp" alt="" decoding="async" />
+    </div>
+  </div>
+</div>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset="1" stop-color="#b8892f"/></linearGradient>
@@ -220,10 +310,18 @@ footer a{color:#8f97b3}
     </symbol>
   </defs>
 </svg>
+
+<nav class="vp-nav" aria-label="Site navigation">
+  <a class="vp-brand" href="../">The Gate of Nyandor</a>
+  <a class="vp-wide" href="../#split">The books</a>
+  <a class="vp-wide" href="../#atlas">Faelspire</a>
+  <a class="vp-cta" href="../">Enter the Gate</a>
+</nav>
+
 <main>
   <section class="cave" id="cave" aria-label="A message from the Creator of All Tales">
     <button class="skip" id="skip" type="button">Skip the telling</button>
-    <p class="line cat" data-line>A message from the Creator of All Tales · Telling 694,474</p>
+    <p class="line cat" data-line>A message from the Creator of All Tales · Telling 694,473</p>
     <p class="line big" data-line>My dear two-legger,</p>
     <p class="line" data-line>reality is a far more capricious beast than your kind prefers to believe.</p>
     <p class="line" data-line>A story can have many turnings, many… could-have-beens.</p>
@@ -240,123 +338,143 @@ footer a{color:#8f97b3}
   </section>
 
   <div class="gate" id="gate">
-  <p class="greet" data-scratch>Two-legger,</p>
-  <p class="charge" data-scratch>you must prove that you are not merely a passive observer, but the active participant I foretold.</p>
-  <h1>Two timestreams. <em>One Voyd.</em></h1>
-  <p class="ask">Which did you walk?</p>
+    <p class="greet" data-scratch>Two-legger,</p>
+    <p class="charge" data-scratch>you must prove that you are not merely a passive observer, but the active participant I foretold.</p>
+    <h1>Two timestreams. <em>One Voyd.</em></h1>
+    <p class="ask">Which did you walk?</p>
 
-  <div class="portal" id="portal">
-    <button class="half one" data-stream="one" aria-label="The Furbidden Voyd: the timestream where she fails">
-      <img src="../assets/voyd-pair-1395.webp" srcset="../assets/voyd-pair-700.webp 700w, ../assets/voyd-pair-1395.webp 1395w" sizes="(max-width:790px) 200vw, 1520px" alt="" />
-    </button>
-    <button class="half two" data-stream="two" aria-label="The Divergent Path: the timestream where she succeeds">
-      <img src="../assets/voyd-pair-1395.webp" srcset="../assets/voyd-pair-700.webp 700w, ../assets/voyd-pair-1395.webp 1395w" sizes="(max-width:790px) 200vw, 1520px" alt="" />
-    </button>
-    <div class="voyd" aria-hidden="true"></div>
-    <canvas id="drain" aria-hidden="true"></canvas>
-  </div>
-  <div class="labels">
-    <button class="l1" data-stream="one"><b>The Furbidden Voyd</b><span>A new timeline, Ertree's coin in her pocket</span></button>
-    <button class="l2" data-stream="two"><b>The Divergent Path</b><span>Adrift in the Voyd, the world scattered in the dark</span></button>
-  </div>
-  <div class="third"><button type="button" data-stream="zero">Not yet stepped through?<b>Begin at the beginning</b></button></div>
+    <div class="choices" id="portal">
+      <button class="choice one" type="button" data-stream="one" aria-label="Book One: The Furbidden Voyd">
+        <span class="cov"><img src="../assets/furbidden-voyd-720.webp" srcset="../assets/furbidden-voyd-360.webp 360w, ../assets/furbidden-voyd-720.webp 720w" sizes="220px" width="720" height="1152" alt="" /></span>
+        <span class="tag">Book One</span>
+        <b>The Furbidden Voyd</b>
+        <span>A new timeline, Ertree's coin in her pocket</span>
+      </button>
+      <button class="choice two" type="button" data-stream="two" aria-label="Book Two: The Divergent Path">
+        <span class="cov"><img src="../assets/divergent-path-720.webp" srcset="../assets/divergent-path-360.webp 360w, ../assets/divergent-path-720.webp 720w" sizes="220px" width="720" height="1152" alt="" /></span>
+        <span class="tag">Book Two</span>
+        <b>The Divergent Path</b>
+        <span>Adrift in the Voyd, the world scattered in the dark</span>
+      </button>
+    </div>
 
-  <!-- Book One readers -->
-  <section class="stream" id="one" aria-live="polite">
-    <svg class="claw"><use href="#clawmark"/></svg>
-    <h2 data-scratch>The fresh timeline</h2>
-    <p class="sub">Book One · The Furbidden Voyd</p>
-    <blockquote>“A fresh timeline is like a newborn kitten—blind, hungry, and fragile. It requires care and attention to keep it from collapsing back into the Voyd.”<cite>The Creator of All Tales</cite></blockquote>
-    <div class="step">
-      <h3>I. Leave your testimony</h3>
-      <p>Leave a record of your journey as a beacon to others.</p>
-      <div class="btns">
-        <a class="btn" href="https://www.amazon.com/review/create-review?&asin=B0G5Z7HNQK" target="_blank" rel="noopener">Testify on Amazon</a>
-        <a class="btn ghost" href="https://www.goodreads.com/book/show/245315891-the-furbidden-voyd" target="_blank" rel="noopener">Goodreads</a>
+    <div class="third"><button type="button" data-stream="zero">Not yet stepped through?<b>Begin at the beginning</b></button></div>
+
+    <div class="beam-wrap" id="beam-wrap" aria-hidden="true"><canvas id="beam"></canvas></div>
+
+    <!-- Book One readers -->
+    <section class="stream" id="one" aria-live="polite">
+      <svg class="claw" aria-hidden="true"><use href="#clawmark"/></svg>
+      <h2 data-scratch>The fresh timeline</h2>
+      <p class="sub">Book One · The Furbidden Voyd</p>
+      <blockquote>“A fresh timeline is like a newborn kitten—blind, hungry, and fragile. It requires care and attention to keep it from collapsing back into the Voyd.”<cite>The Creator of All Tales</cite></blockquote>
+      <div class="step">
+        <h3>I. Leave your testimony</h3>
+        <p>Leave a record of your journey as a beacon to others.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.amazon.com/review/create-review?&asin=B0G5Z7HNQK" target="_blank" rel="noopener">Testify on Amazon</a>
+          <a class="btn ghost" href="https://www.goodreads.com/book/show/245315891-the-furbidden-voyd" target="_blank" rel="noopener">Goodreads</a>
+        </div>
       </div>
-    </div>
-    <div class="step">
-      <h3>II. Signal your presence for the next chapter</h3>
-      <p>This timestream continues in <em>Wellspring Incatporated</em>, not yet written into this world. Those who signal will know first.</p>
-      <form class="signal" data-timestream="furbidden-voyd" method="post" target="_blank" hidden></form>
-    </div>
-    <div class="step">
-      <h3>III. Light a beacon</h3>
-      <p>“This tale holds no power if it does not spread.”</p>
-      <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
-    </div>
-    <p class="other">There is another timestream, the one where she passes her Assessment: <a href="https://www.amazon.com/dp/B0GDM8QB5H" target="_blank" rel="noopener">The Divergent Path</a>. Walked it already? <button type="button" data-switch="two">Go there</button></p>
-  </section>
-
-  <!-- Book Two readers -->
-  <section class="stream" id="two" aria-live="polite">
-    <svg class="claw"><use href="#clawmark"/></svg>
-    <h2 data-scratch>The reconstruction</h2>
-    <p class="sub">Book Two · The Divergent Path</p>
-    <blockquote>“The Voyd is not a grave, it is a womb. Sory'n is adrift in that dark, and without an anchor, she will be forgotten.”<cite>The Creator of All Tales</cite></blockquote>
-    <div class="step">
-      <h3>I. Leave your testimony</h3>
-      <p>This story now hangs by a single thread: your memory. Leave a record of your journey.</p>
-      <div class="btns"><a class="btn" href="https://www.amazon.com/review/create-review?&asin=B0GDM8QB5H" target="_blank" rel="noopener">Testify on Amazon</a></div>
-    </div>
-    <div class="step">
-      <h3>II. Signal your presence for the reconstruction</h3>
-      <p>Its continuation, <em>The Jeweled Oculory</em>, is not yet written into this world. Those who signal will know first.</p>
-      <form class="signal" data-timestream="divergent-path" method="post" target="_blank" hidden></form>
-    </div>
-    <div class="step">
-      <h3>III. Serve as a beacon to others in the dark</h3>
-      <p>Each two-legger who steps through pulls the world a little closer together.</p>
-      <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
-    </div>
-    <p class="other">Never walked the timestream where she fails? <button type="button" data-switch="one">Begin with Book One</button></p>
-  </section>
-
-  <!-- Strangers: nothing read yet -->
-  <section class="stream" id="zero" aria-live="polite">
-    <svg class="claw"><use href="#clawmark"/></svg>
-    <div class="unmade">
-      <p data-scratch>In Second Era 2321, the Mewniverse was unmade.</p>
-      <p data-scratch>Swallowed by darkness absolute.</p>
-      <p data-scratch>All that remains is its tale.</p>
-      <p data-scratch>For the Mewniverse to live again, its tale must find a worthy listener.</p>
-      <p class="you" data-scratch>Is that you?</p>
-    </div>
-    <p class="sub">The Gate of Nyandor · a transdimensional feline saga</p>
-    <div class="step">
-      <h3>I. Receive the tale</h3>
-      <p>Epic fantasy with an all-cat cast: a royal city, a secret police, a Guild that hoards magic, and a forbidden gate into every choice ever made. It begins with <em>The Furbidden Voyd</em>.</p>
-      <div class="btns">
-        <a class="btn" href="https://www.amazon.com/dp/B0G5Z7HNQK" target="_blank" rel="noopener">Paperback · $15.99</a>
-        <a class="btn ghost" href="https://www.amazon.com/dp/B0G8DDNS3Q" target="_blank" rel="noopener">Kindle · $9.99</a>
+      <div class="step">
+        <h3>II. Signal your presence for Book Three</h3>
+        <p>This timestream continues in <em>Wellspring Incatporated</em>, not yet written into this world. Those who signal will know first.</p>
+        <div class="seq-card">
+          <div class="aura" aria-hidden="true" style="background-image:url(../assets/wellspring-incatporated-360.webp)"></div>
+          <div class="scov"><img src="../assets/wellspring-incatporated-720.webp" srcset="../assets/wellspring-incatporated-360.webp 360w, ../assets/wellspring-incatporated-720.webp 720w" sizes="140px" width="720" height="1115" alt="Cover of Book Three, Wellspring Incatporated" loading="lazy" /></div>
+          <div>
+            <p class="slabel">Book Three · coming soon</p>
+            <h4>Wellspring Incatporated</h4>
+            <p class="shook">How many times can Sory’n rewrite existence before there is nothing left to save?</p>
+          </div>
+        </div>
+        <form class="signal" data-timestream="furbidden-voyd" method="post" target="_blank" hidden></form>
       </div>
-    </div>
-    <div class="step">
-      <h3>II. Signal your presence</h3>
-      <form class="signal" data-timestream="newcomer" method="post" target="_blank" hidden></form>
-    </div>
-    <div class="step">
-      <h3>III. Light a beacon</h3>
-      <p>“This tale holds no power if it does not spread.”</p>
-      <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
-    </div>
-    <p class="other">Already walked a timestream? <button type="button" data-switch="back">Choose your cover</button></p>
-  </section>
+      <div class="step">
+        <h3>III. Light a beacon</h3>
+        <p>“This tale holds no power if it does not spread.”</p>
+        <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
+      </div>
+      <p class="other">There is another timestream: <a href="https://www.amazon.com/dp/B0GDM8QB5H" target="_blank" rel="noopener">The Divergent Path</a>. Walked it already? <button type="button" data-switch="two">Go there</button></p>
+    </section>
 
+    <!-- Book Two readers -->
+    <section class="stream" id="two" aria-live="polite">
+      <svg class="claw" aria-hidden="true"><use href="#clawmark"/></svg>
+      <h2 data-scratch>The reconstruction</h2>
+      <p class="sub">Book Two · The Divergent Path</p>
+      <blockquote>“The Voyd is not a grave, it is a womb. Sory'n is adrift in that dark, and without an anchor, she will be forgotten.”<cite>The Creator of All Tales</cite></blockquote>
+      <div class="step">
+        <h3>I. Leave your testimony</h3>
+        <p>This story now hangs by a single thread: your memory. Leave a record of your journey.</p>
+        <div class="btns"><a class="btn" href="https://www.amazon.com/review/create-review?&asin=B0GDM8QB5H" target="_blank" rel="noopener">Testify on Amazon</a></div>
+      </div>
+      <div class="step">
+        <h3>II. Signal your presence for Book Four</h3>
+        <p>Its continuation, <em>The Jeweled Oculory</em>, is not yet written into this world. Those who signal will know first.</p>
+        <div class="seq-card">
+          <div class="aura" aria-hidden="true" style="background-image:url(../assets/jeweled-oculory-360.webp)"></div>
+          <div class="scov"><img src="../assets/jeweled-oculory-720.webp" srcset="../assets/jeweled-oculory-360.webp 360w, ../assets/jeweled-oculory-720.webp 720w" sizes="140px" width="720" height="1127" alt="Cover of Book Four, The Jeweled Oculory" loading="lazy" /></div>
+          <div>
+            <p class="slabel">Book Four · coming soon</p>
+            <h4>The Jeweled Oculory</h4>
+            <p class="shook">The prophecy names Sory’n as the one who can end the Whim’s rule. What it doesn’t say is what the Whim actually is.</p>
+          </div>
+        </div>
+        <form class="signal" data-timestream="divergent-path" method="post" target="_blank" hidden></form>
+      </div>
+      <div class="step">
+        <h3>III. Serve as a beacon to others in the dark</h3>
+        <p>Each two-legger who steps through pulls the world a little closer together.</p>
+        <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
+      </div>
+      <p class="other">Never walked the other timestream? <button type="button" data-switch="one">Begin with Book One</button></p>
+    </section>
+
+    <!-- Strangers: nothing read yet -->
+    <section class="stream" id="zero" aria-live="polite">
+      <svg class="claw" aria-hidden="true"><use href="#clawmark"/></svg>
+      <div class="unmade">
+        <p data-scratch>In Second Era 2321, the Mewniverse was unmade.</p>
+        <p data-scratch>Swallowed by darkness absolute.</p>
+        <p data-scratch>All that remains is its tale.</p>
+        <p data-scratch>For the Mewniverse to live again, its tale must find a worthy listener.</p>
+        <p class="you" data-scratch>Is that you?</p>
+      </div>
+      <p class="sub">The Gate of Nyandor · a transdimensional feline saga</p>
+      <div class="step">
+        <h3>I. Receive the tale</h3>
+        <p>Epic fantasy with an all-cat cast: a royal city, a secret police, a Guild that hoards magic, and a forbidden gate into every choice ever made. It begins with <em>The Furbidden Voyd</em>.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.amazon.com/dp/B0G5Z7HNQK" target="_blank" rel="noopener">Paperback · $15.99</a>
+          <a class="btn ghost" href="https://www.amazon.com/dp/B0G8DDNS3Q" target="_blank" rel="noopener">Kindle · $9.99</a>
+        </div>
+      </div>
+      <div class="step">
+        <h3>II. Signal your presence</h3>
+        <form class="signal" data-timestream="newcomer" method="post" target="_blank" hidden></form>
+      </div>
+      <div class="step">
+        <h3>III. Light a beacon</h3>
+        <p>“This tale holds no power if it does not spread.”</p>
+        <div class="btns"><button class="btn ghost share" type="button">Send it to someone</button><span class="note shared">The link is copied. Send it.</span></div>
+      </div>
+      <p class="other">Already walked a timestream? <button type="button" data-switch="back">Choose your cover</button></p>
+    </section>
   </div>
   <p class="signoff" id="signoff" hidden>We will speak soon. Mrow.<b>—C.A.T.</b></p>
 </main>
+
 <footer>
   <button class="sigil" id="sigil" type="button" aria-label="A mark in the dark"><svg viewBox="0 0 34 40"><use href="#clawmark"/></svg></button>
   <p class="press">Hornblower Press · 41 Ink Street, Lower Commerce, Faelspire</p>
-  <a href="../">thegateofnyandor.com</a>
-  <a href="/privacy/" style="color:inherit;font-size:12px;opacity:.7">Privacy</a>
+  <a href="../">thegateofnyandor.com</a> · <a href="../privacy/" style="color:inherit;font-size:12px;opacity:.75">Privacy</a>
 </footer>
 
 <div class="vale" id="vale" role="dialog" aria-modal="true" aria-labelledby="vale-title">
   <div class="leaf">
     <h2 id="vale-title">The Vale of Hidden Whispers</h2>
-    <p class="cipher">Nyai F.E. 2321, Voiy’da Mewniversh loryn, ash thaan, nya’lorr shai nya’hirr. Nai’ha Mewniversh la’resta ish, shynk te’ha nya’lorr shai nya’veil.</p>
+    <p class="cipher" id="vale-cipher">Nyai F.E. 2321, Voiy’da Mewniversh loryn, ash thaan, nya’lorr shai nya’hirr. Nai’ha Mewniversh la’resta ish, shynk te’ha nya’lorr shai nya’veil.</p>
     <ol>
       <li><b>Seek the Rhythm</b> – Every third word hums with purpose. Gather them, and the path will take shape.</li>
       <li><b>Heed the Numbered Sigil</b> – The sequence 2321 is no mere mark—it guides the seeker’s hand to unveil the truth.</li>
@@ -370,44 +488,114 @@ footer a{color:#8f97b3}
 <script>
 (function(){
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var voyd=document.querySelector('.voyd');
-  function voydCenter(){var r=voyd.getBoundingClientRect();
-    if(!r.width)return {x:innerWidth/2,y:innerHeight*.42,r:Math.min(innerWidth,innerHeight)*.08};   // during the telling: the dark at the center
-    return {x:r.left+r.width/2,y:r.top+r.height/2,r:r.width/2};}
+  var dpr=Math.min(window.devicePixelRatio||1,2);
 
-  // THE SKY. Stars spiral inward and drain into the Voyd behind the covers. Nearer the
-  // hole they turn faster and fade, as if swallowed. Gold cat eyes open in the dark,
-  // blink slowly, and close: the displaced souls of Nyandor, watching.
-  var c=document.getElementById('sky'),x=c.getContext('2d'),stars=[],eyes=[],w,h,dpr,last=0,nextEye=1800;
+  // SHARED WEBGL VOYD SMOKE
+  (function(){
+    var portal=document.getElementById('vp-portal'),cv=document.getElementById('vp-gl');
+    if(!portal||!cv)return;
+    var gl=null;try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');}catch(e){}
+    if(!gl)return;
+    var VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+    var FS=[
+    'precision mediump float;',
+    'uniform sampler2D T;uniform float t;uniform float K;uniform float Q;varying vec2 v;',
+    'float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
+    ' return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+    'const mat2 M=mat2(.8,.6,-.6,.8);',
+    'float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){if(float(i)>=Q)break;s+=a*n(p);p=M*p*2.03+11.7;a*=.5;}return s*(Q>2.5?1.143:1.333);}',
+    'mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}',
+    'vec4 tx(vec2 q){vec2 u=q+.5;u.y=1.-u.y;return (u.x<0.||u.y<0.||u.x>1.||u.y>1.)?vec4(0):texture2D(T,u);}',
+    'void main(){',
+    ' vec2 p=(v-.5)*K;p.y+=.004;',
+    ' float r=length(p),a=atan(p.y,p.x);',
+    ' float br=1.+.035*sin(t*.9)+.025*sin(a*3.+t*.7)+.018*sin(a*5.-t*1.1);',
+    ' vec2 pb=p/br;',
+    ' vec2 s1=R(2.6*log(max(r,.02))+t*.22)*pb;',
+    ' vec2 q=vec2(fb(s1*3.2+vec2(0.,t*.07)),fb(s1*3.6+vec2(5.2,1.3)-t*.06));',
+    ' vec2 d=(q-.5)*.11*smoothstep(.12,.32,r);',
+    ' vec4 A=tx(R(t*.045+.35*sin(t*.21+r*7.))*pb+d);',
+    ' vec4 B=tx(R(-t*.032+1.9)*(pb*.9)+d*1.6+vec2(0.,.004));',
+    ' float dens=max(A.a,B.a*.85);',
+    ' float lum=mix(dot(B.rgb,vec3(.33)),dot(A.rgb,vec3(.33)),step(B.a*.85,A.a));',
+    ' float rg=1.-abs(fb(s1*6.+q*3.)*2.-1.);rg=rg*rg;rg=rg*rg*rg;',
+    ' float vein=rg*smoothstep(.17,.28,r)*(1.-smoothstep(.36,.5,r));',
+    ' float fold=n(s1*5.-q*3.+t*.15)*.6+q.y*.4;',
+    ' float en=fb(vec2(cos(a),sin(a))*2.2+vec2(t*.13,-t*.09))-.5;',
+    ' float eh=n(pb*14.+q*4.+t*.35)-.5;',
+    ' float edge=.222+.006*en+.003*sin(t*.9);',
+    ' float rw=r+eh*.012+(q.x-.5)*.01;',
+    ' float hole=1.-smoothstep(edge-.07,edge+.04,rw);',
+    ' float rim=exp(-abs(rw-edge-.012)/.016)*(.55+.9*fold*fold);',
+    ' vec3 sh=vec3(.05,.06,.17),mi=vec3(.36,.38,.62),li=vec3(.86,.86,.96),fl=vec3(.66,.13,.20),gd=vec3(1.,.74,.36);',
+    ' float L=clamp(pow(dens,1.3)*(.3+.85*fold)*(.75+.35*lum),0.,1.);',
+    ' vec3 c=mix(mix(sh,mi,smoothstep(0.,.55,L)),li,smoothstep(.55,1.,L));',
+    ' float ember=smoothstep(.5,.8,fold)*smoothstep(.40,.23,r)*.7;',
+    ' c=mix(c,fl*(.5+.9*L),ember*dens);',
+    ' c+=vein*mix(gd,fl,smoothstep(.24,.38,r))*.75;',
+    ' float sa=clamp(dens*1.05+vein*.3,0.,1.);',
+    ' vec3 col=c*sa;',
+    ' col=col*(1.-hole)+rim*mix(gd,fl,.35+.35*sin(a*3.+t))*(1.-hole*.6)*1.1;',
+    ' gl_FragColor=vec4(col,clamp(max(sa,hole)+rim*.5,0.,1.));',
+    '}'].join('\n');
+    function sh(type,src){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;}
+    var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return;
+    var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);
+    if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
+    gl.useProgram(pr);
+    var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    var uT=gl.getUniformLocation(pr,'t'),uQ=gl.getUniformLocation(pr,'Q');
+    gl.uniform1i(gl.getUniformLocation(pr,'T'),0);gl.uniform1f(gl.getUniformLocation(pr,'K'),1.36);
+    var tt=0,lt=0,ready=false;
+    function size(){var phone=innerWidth<761,px=Math.round(Math.min(portal.offsetWidth*1.36*(phone?.38:.46),phone?380:640));
+      if(cv.width!==px){cv.width=cv.height=px;gl.viewport(0,0,px,px);}gl.uniform1f(uQ,phone?2.:3.);}
+    var img=new Image();img.decoding='async';
+    img.onload=function(){var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      ready=true;size();draw(performance.now());portal.classList.add('gl');
+      setTimeout(function(){portal.classList.add('gl-only');},1200);
+      if(!still)requestAnimationFrame(loop);};
+    img.src='../assets/voyd-rift.webp';
+    function draw(now){if(!lt)lt=now;tt+=Math.min(.05,(now-lt)/1000)*.55;lt=now;gl.uniform1f(uT,still?6.:8.+tt);
+      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    function loop(now){if(ready&&!document.hidden)draw(now);else lt=now;requestAnimationFrame(loop);}
+    addEventListener('resize',function(){if(ready){size();if(still)draw(performance.now());}});
+  })();
+
+  // CAT FACE WATCHING IN THE VOYD DURING THE TELLING
+  (function(){
+    var eyes=document.getElementById('vp-eyes');if(!eyes||still)return;
+    function pulse(){
+      if(!document.body.classList.contains('telling')){eyes.classList.remove('show','blink');return;}
+      eyes.classList.add('show');
+      setTimeout(function(){if(document.body.classList.contains('telling'))eyes.classList.add('blink');},1800);
+      setTimeout(function(){eyes.classList.remove('blink');},2900);
+      setTimeout(function(){eyes.classList.remove('show');},4800);
+    }
+    setTimeout(pulse,1100);
+    setInterval(pulse,11000);
+  })();
+
+  // THE SKY. Stars spiral inward into the Voyd.
+  var c=document.getElementById('sky'),x=c.getContext('2d'),stars=[],w=0,h=0,last=0;
   function star(R,fresh){var z=Math.random();
     return {a:Math.random()*6.283,d:fresh?R*(.75+Math.random()*.35):Math.sqrt(Math.random())*R,z:z,
       r:(.35+z*1.45),o:.35+z*.6,p:Math.random()*6.283,tw:.0006+Math.random()*.0014};}
   function size(){dpr=Math.min(window.devicePixelRatio||1,2);w=c.width=innerWidth*dpr;h=c.height=innerHeight*dpr;
-    var R=Math.hypot(innerWidth,innerHeight),n=Math.round(innerWidth*innerHeight/480);stars=[];
+    var R=Math.hypot(innerWidth,innerHeight),n=Math.min(2600,Math.round(innerWidth*innerHeight/560));stars=[];
     for(var i=0;i<n;i++)stars.push(star(R,false));}
-  function drawEye(e){var k=e.t/e.life,open;
-    if(k<.12)open=k/.12;else if(k>.88)open=(1-k)/.12;else open=1;
-    var b=e.blink-e.t; if(b<0&&b>-260)open*=Math.abs(b+130)/130;   // one slow blink
-    open=Math.max(0,Math.min(1,open));if(open<.03)return;
-    var s=e.s*dpr,gap=s*2.7;
-    for(var j=-1;j<=1;j+=2){var cx=e.x*dpr+j*gap/2,cy=e.y*dpr;
-      x.save();x.translate(cx,cy);x.scale(1,open);
-      x.globalAlpha=e.o;x.shadowColor='rgba(240,190,80,.9)';x.shadowBlur=s*1.6;
-      var g=x.createRadialGradient(0,0,s*.1,0,0,s);g.addColorStop(0,'#ffe08a');g.addColorStop(1,'#c98b22');
-      x.fillStyle=g;x.beginPath();x.moveTo(-s,0);x.quadraticCurveTo(0,-s*.95,s,0);x.quadraticCurveTo(0,s*.95,-s,0);x.fill();
-      x.shadowBlur=0;x.fillStyle='#0b0704';x.beginPath();x.ellipse(0,0,s*.13,s*.62,0,0,6.283);x.fill();
-      x.restore();}}
-  function spawnEye(){var vc=voydCenter(),tries=0,ex,ey;
-    do{ex=30+Math.random()*(innerWidth-60);ey=30+Math.random()*(innerHeight-60);tries++;}
-    while(Math.hypot(ex-vc.x,ey-vc.y)<vc.r*3.2&&tries<12);
-    var life=3200+Math.random()*2600;
-    eyes.push({x:ex,y:ey,s:5+Math.random()*5,o:.55+Math.random()*.35,t:0,life:life,blink:life*(.35+Math.random()*.3)});}
-  function sky(t){var dt=last?Math.min(t-last,60):16;last=t;x.clearRect(0,0,w,h);
-    var vc=voydCenter(),cx=vc.x,cy=vc.y,hole=Math.max(vc.r,8),R=Math.hypot(innerWidth,innerHeight);
+  function sky(t){if(document.hidden){last=0;requestAnimationFrame(sky);return;}
+    var dt=last?Math.min(t-last,60):16;last=t;x.clearRect(0,0,w,h);
+    var cx=innerWidth/2,cy=innerHeight*.42,hole=Math.min(innerWidth,innerHeight)*.12,R=Math.hypot(innerWidth,innerHeight);
     for(var i=0;i<stars.length;i++){var s=stars[i];
-      if(!still){var pull=.012+18/Math.max(s.d,20);            // drift inward, faster near the hole
+      if(!still){var pull=.012+18/Math.max(s.d,20);
         s.d-=s.d*pull*dt/1000*(.6+s.z);
-        s.a+=(.05+40/Math.max(s.d,30))*(.4+s.z*.6)*dt/1000;     // turn faster as they near it
+        s.a+=(.05+40/Math.max(s.d,30))*(.4+s.z*.6)*dt/1000;
         if(s.d<hole*.9){stars[i]=star(R,true);continue;}}
       var px=cx+Math.cos(s.a)*s.d,py=cy+Math.sin(s.a)*s.d*.86;
       if(px<-4||py<-4||px>innerWidth+4||py>innerHeight+4)continue;
@@ -415,104 +603,104 @@ footer a{color:#8f97b3}
       x.globalAlpha=(still?s.o:s.o*(.6+.4*Math.sin(t*s.tw+s.p)))*fade;
       x.fillStyle=s.z>.8?'#f6e7c2':'#dde5ff';var rr=s.r*dpr;
       x.fillRect(px*dpr-rr,py*dpr-rr,rr*2,rr*2);}
-    if(!still){nextEye-=dt;if(nextEye<=0&&eyes.length<3){spawnEye();nextEye=2600+Math.random()*4200;}}
-    for(var j=eyes.length-1;j>=0;j--){var e=eyes[j];if(!still)e.t+=dt;if(e.t>=e.life){eyes.splice(j,1);continue;}drawEye(e);}
     x.globalAlpha=1;if(!still)requestAnimationFrame(sky);}
-  size();addEventListener('resize',function(){size();if(still)sky(0);});
-  if(still){eyes.push({x:innerWidth*.15,y:innerHeight*.2,s:7,o:.7,t:900,life:1e9,blink:-1e9});
-    addEventListener('scroll',function(){sky(0);},{passive:true});}
-  requestAnimationFrame(sky);
+  size();addEventListener('resize',function(){size();if(still)sky(0);});requestAnimationFrame(sky);
 
-  // THE DRAIN. Over the art, faint streams of light spiral into the black circle.
-  var dc=document.getElementById('drain'),dx=dc.getContext('2d'),motes=[],dw,dh;
-  function dsize(){var r=dc.getBoundingClientRect();dw=dc.width=r.width*dpr;dh=dc.height=r.height*dpr;}
-  function mote(){return {a:Math.random()*6.283,k:1.9+Math.random()*1.4,v:.25+Math.random()*.35,z:Math.random()};}
-  for(var m=0;m<70;m++){var mm=mote();mm.k=1+Math.random()*2.3;motes.push(mm);}
-  function drain(){dx.clearRect(0,0,dw,dh);var cx=dw*.5,cy=dh*.392,hr=dw*.12;
-    for(var i=0;i<motes.length;i++){var p=motes[i];
-      if(!still){p.k-=p.v*.0045*(1+1/p.k);p.a+=(.004+.02/p.k)*(1+p.z);if(p.k<1){motes[i]=mote();continue;}}
-      var rr=hr*p.k,px=cx+Math.cos(p.a)*rr,py=cy+Math.sin(p.a)*rr;
-      var al=Math.min(1,(p.k-1)*2.2)*Math.min(1,(3.3-p.k)*1.5)*(.35+p.z*.5);
-      if(al<=0)continue;dx.globalAlpha=al;dx.fillStyle='#e8eeff';
-      var s=(.5+p.z*1.1)*dpr;dx.fillRect(px-s,py-s,s*2,s*2);
-      if(!still){dx.globalAlpha=al*.35;
-        dx.fillRect(cx+Math.cos(p.a-.06)*rr*1.01-s*.6,cy+Math.sin(p.a-.06)*rr*1.01-s*.6,s*1.2,s*1.2);}}
-    dx.globalAlpha=1;if(!still)requestAnimationFrame(drain);}
-  dsize();addEventListener('resize',dsize);requestAnimationFrame(drain);
-
-  // CLAW-SCRATCH WRITING. Words arrive as scratch marks, then settle into letters,
-  // the way cats first learned to write: by scratching messages into trees and stones.
-  var marks='/\\|‖ı⁄/\\|';
-  // The First Era script: letters, numerals and a little punctuation have claws; anything else scratches as a plain mark.
-  var FE=/[A-Za-z0-9.,\/!?:\-]/;
-  // How unsettled letters look while they scratch in:
-  //   'flicker' = a different random First Era claw every frame (the Matrix feel; the original dashes, in claws)
-  //   'line'    = each letter's own claw, so the whole line reads in First Era first (2026-10-19 version)
-  //   'type'    = typed out left to right, a little faster than a typewriter (TYPE_MS per letter); each letter lands
-  //               as its own First Era claw for CLAW_MS, then becomes English. Nothing shows ahead of the cursor. (Patrick's pick)
-  var FLICKER_FRAMES=2;   // claws change every 2nd frame: half the flicker speed (Patrick, 2026-10-19). 1 = the faster version.
-  var SCRATCH='type', TYPE_MS=55, CLAW_MS=160, CLAWS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  function esc(z){return z==='&'?'&amp;':z==='<'?'&lt;':z;}
-  function scratch(el){if(el.dataset.done)return;el.dataset.done=1;var text=el.textContent;el.setAttribute('aria-label',text);
-    if(still)return;
-    var chars=text.split(''),start=performance.now(),per=Math.max(14,Math.min(34,1400/chars.length));
-    var at=chars.map(function(ch,i){return i*per+Math.random()*260;});
-    var inner=document.createElement('span');inner.setAttribute('aria-hidden','true');el.textContent='';el.appendChild(inner);
-    var held=[],frame=0;function claw(i){if(held[i]==null||frame%FLICKER_FRAMES===0)held[i]=CLAWS[(Math.random()*CLAWS.length)|0];return held[i];}
-    (function tick(now){var t=now-start,out='',left=0;frame++;
-      for(var i=0;i<chars.length;i++){var ch=chars[i];
-        if(SCRATCH==='type'){var land=i*TYPE_MS;   // typed left to right; each letter lands as its First Era claw, then becomes English
-          if(ch===' ')out+=' ';
-          else if(t>=land+CLAW_MS)out+=esc(ch);
-          else if(t>=land){left++;out+=FE.test(ch)?'<span class="s fe">'+esc(ch)+'</span>':esc(ch);}
-          else{left++;out+='<span class="gh">'+esc(ch)+'</span>';}   // not typed yet: holds its space, invisible
-          continue;}
-        if(ch===' '||t>=at[i])out+=esc(ch);
-        else{left++;out+=SCRATCH==='line'?(FE.test(ch)?'<span class="s fe">'+esc(ch)+'</span>':'<span class="s">'+esc(marks[(Math.random()*marks.length)|0])+'</span>'):'<span class="s fe">'+esc(claw(i))+'</span>';}}
-      inner.innerHTML=out;if(left)requestAnimationFrame(tick);else{el.textContent=text;}})(start);}
-  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scratch(e.target);io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
-  document.querySelectorAll('[data-scratch]').forEach(function(el){if(!el.closest('.stream')&&!el.closest('.gate')){io?io.observe(el):scratch(el);}});
-  function scratchIn(section){section.querySelectorAll('[data-scratch]').forEach(function(el,i){
-    setTimeout(function(){io?io.observe(el):scratch(el);},i*350);});}
-
-  // PIPE SMOKE. C.A.T.'s cave is made of smoke; it drifts up through the sky and
-  // curls after the reader's hand.
-  var sc=document.getElementById('smoke'),sx=sc.getContext('2d'),puffs=[],sw,sh;
-  function ssize(){sw=sc.width=innerWidth*dpr;sh=sc.height=innerHeight*dpr;}
+  // PIPE SMOKE (sprite-accelerated)
+  var sc=document.getElementById('smoke'),sx=sc.getContext('2d'),puffs=[],sw=0,sh=0;
+  var spr=document.createElement('canvas');spr.width=spr.height=256;
+  (function(){var g2=spr.getContext('2d'),gr=g2.createRadialGradient(128,128,0,128,128,128);
+    gr.addColorStop(0,'rgba(178,190,222,1)');gr.addColorStop(1,'rgba(178,190,222,0)');g2.fillStyle=gr;g2.fillRect(0,0,256,256);})();
+  function ssize(){sw=sc.width=innerWidth;sh=sc.height=innerHeight;}
   function puff(x0,y0,small){return {x:x0!=null?x0:Math.random()*innerWidth,y:y0!=null?y0:innerHeight+60*Math.random(),
-    r:small?18+Math.random()*24:70+Math.random()*120,a:0,max:small?.10:.045+Math.random()*.04,
+    r:small?18+Math.random()*24:70+Math.random()*120,max:small?.10:.045+Math.random()*.04,
     vx:(Math.random()-.5)*.25,vy:-(.12+Math.random()*.28),life:0,span:small?2600:16000+Math.random()*12000,g:Math.random()};}
-  for(var q=0;q<18;q++){var pf=puff(null,Math.random()*innerHeight);pf.life=Math.random()*pf.span;puffs.push(pf);}
-  function smoke(t){sx.clearRect(0,0,sw,sh);
+  for(var q=0;q<16;q++){var pf=puff(null,Math.random()*innerHeight);pf.life=Math.random()*pf.span;puffs.push(pf);}
+  function smoke(){if(document.hidden){requestAnimationFrame(smoke);return;}
+    sx.clearRect(0,0,sw,sh);
     for(var i=puffs.length-1;i>=0;i--){var f=puffs[i];
       if(!still){f.life+=16;f.x+=f.vx+Math.sin((f.life+f.g*9000)/2600)*.18;f.y+=f.vy;f.r+=.03;}
-      var k=f.life/f.span;if(k>=1){puffs.splice(i,1);if(puffs.length<18)puffs.push(puff());continue;}
-      var al=f.max*Math.sin(Math.PI*k);
-      var g=sx.createRadialGradient(f.x*dpr,f.y*dpr,0,f.x*dpr,f.y*dpr,f.r*dpr);
-      g.addColorStop(0,'rgba(178,190,222,'+al+')');g.addColorStop(1,'rgba(178,190,222,0)');
-      sx.fillStyle=g;sx.fillRect((f.x-f.r)*dpr,(f.y-f.r)*dpr,f.r*2*dpr,f.r*2*dpr);}
-    if(!still)requestAnimationFrame(smoke);}
+      var k=f.life/f.span;if(k>=1){puffs.splice(i,1);if(puffs.length<16)puffs.push(puff());continue;}
+      sx.globalAlpha=f.max*Math.sin(Math.PI*k);sx.drawImage(spr,f.x-f.r,f.y-f.r,f.r*2,f.r*2);}
+    sx.globalAlpha=1;if(!still)requestAnimationFrame(smoke);}
   ssize();addEventListener('resize',ssize);requestAnimationFrame(smoke);
-  var lastPuff=0;function trail(e){var n=performance.now();if(still||n-lastPuff<70||puffs.length>60)return;lastPuff=n;
+  var lastPuff=0;function trail(e){var n=performance.now();if(still||n-lastPuff<70||puffs.length>54)return;lastPuff=n;
     var p=e.touches?e.touches[0]:e;var f=puff(p.clientX,p.clientY,true);f.vy=-.35;puffs.push(f);}
   addEventListener('pointermove',trail,{passive:true});addEventListener('touchmove',trail,{passive:true});
 
-  // THE TELLING. C.A.T. speaks (only his printed words), the reader casts his four
-  // dice, and the Gate opens. Returning two-leggers are not made to sit through it twice.
+  // CLAW-SCRATCH WRITING
+  var FE=/[A-Za-z0-9.,\/!?:\-]/,TYPE_MS=55,CLAW_MS=160;
+  function scratch(el){if(el.dataset.done||still)return;el.dataset.done=1;
+    var html=el.innerHTML,text=el.textContent;el.setAttribute('aria-label',text);
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n,cs=[];while((n=tw.nextNode()))nodes.push(n);
+    nodes.forEach(function(tn){var f=document.createDocumentFragment(),run='';
+      tn.nodeValue.split('').forEach(function(ch){
+        if(/\s/.test(ch)){run+=ch;return;}
+        if(run){f.appendChild(document.createTextNode(run));run='';}
+        var sp=document.createElement('span');sp.className='tc gh';sp.setAttribute('aria-hidden','true');sp.setAttribute('data-c',ch);sp.textContent=ch;f.appendChild(sp);cs.push(sp);});
+      if(run)f.appendChild(document.createTextNode(run));tn.parentNode.replaceChild(f,tn);});
+    var TM=Math.min(TYPE_MS,1650/Math.max(1,cs.length)),st=cs.map(function(){return 0;}),start=performance.now(),fin=false;
+    function finish(){if(fin)return;fin=true;clearInterval(iv);clearTimeout(to);el.innerHTML=html;el.removeAttribute('aria-label');}
+    (function tick(now){if(fin)return;var t=now-start,left=0;
+      for(var i=0;i<cs.length;i++){var land=i*TM,v=t>=land+CLAW_MS?2:t>=land?1:0;if(v<2)left++;
+        if(v!==st[i]){st[i]=v;cs[i].className=v===2?'tc':v===1&&FE.test(cs[i].getAttribute('data-c'))?'tc cl':'tc';}}
+      if(left)requestAnimationFrame(tick);else finish();})(start);
+    var iv=setInterval(function(){if(performance.now()-start>cs.length*TM+CLAW_MS+120)finish();},120);
+    var to=setTimeout(finish,cs.length*TM+CLAW_MS+900);}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scratch(e.target);io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
+  function scratchIn(section){section.querySelectorAll('[data-scratch]').forEach(function(el,i){setTimeout(function(){scratch(el);},i*320);});}
+
+  // PARTICULATE TIMESTREAM BEAM (fires from chosen cover into the revealed stream)
+  var beamWrap=document.getElementById('beam-wrap'),beamCv=document.getElementById('beam'),bCtx=beamCv.getContext('2d'),bAnim=0;
+  function fireBeam(streamId){
+    beamWrap.classList.add('on');
+    cancelAnimationFrame(bAnim);
+    var rgb=streamId==='two'?'235,148,104':'255,204,112';
+    var W=beamWrap.clientWidth||680,H=130,d=Math.min(window.devicePixelRatio||1,2);
+    beamCv.width=Math.round(W*d);beamCv.height=Math.round(H*d);
+    var x0=streamId==='one'?W*.28:streamId==='two'?W*.72:W*.5,x1=W*.5;
+    if(innerWidth<=680)x0=W*.5;
+    var pts=[];for(var i=0;i<60;i++)pts.push({f:Math.random(),o:(Math.random()-.5)*22,v:.008+Math.random()*.014,r:1+Math.random()*2.2});
+    var prog=still?1:0;
+    function step(){
+      prog=Math.min(1,prog+.055);
+      bCtx.setTransform(d,0,0,d,0,0);bCtx.clearRect(0,0,W,H);bCtx.globalCompositeOperation='lighter';
+      var steps=30,maxI=Math.max(2,Math.round(steps*prog));
+      function pos(u){var mu=u*u*(3-2*u);return [x0+(x1-x0)*mu+Math.sin(u*Math.PI*2)*12*(streamId==='two'?-1:1),u*H];}
+      [[24,.09],[10,.22],[3,.85]].forEach(function(L){
+        bCtx.beginPath();var p0=pos(0);bCtx.moveTo(p0[0],p0[1]);
+        for(var k=1;k<=maxI;k++){var pk=pos(k/steps);bCtx.lineTo(pk[0],pk[1]);}
+        bCtx.strokeStyle='rgba('+rgb+','+L[1]+')';bCtx.lineWidth=L[0];bCtx.lineCap='round';bCtx.stroke();
+      });
+      for(var j=0;j<pts.length;j++){var p=pts[j];if(!still)p.f=(p.f+p.v)%1;
+        var u=p.f*prog,xy=pos(u);bCtx.fillStyle='rgba(255,244,218,'+(0.25+0.65*(1-Math.abs(u-.5)*1.6))+')';
+        bCtx.beginPath();bCtx.arc(xy[0]+p.o*(.4+u),xy[1],p.r,0,6.283);bCtx.fill();}
+      var head=pos(prog);
+      var gr=bCtx.createRadialGradient(head[0],head[1],0,head[0],head[1],28);
+      gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.3,'rgba('+rgb+',.5)');gr.addColorStop(1,'rgba('+rgb+',0)');
+      bCtx.fillStyle=gr;bCtx.fillRect(head[0]-28,head[1]-28,56,56);
+      bCtx.globalCompositeOperation='source-over';
+      if(!still)bAnim=requestAnimationFrame(step);
+    }
+    step();
+  }
+
+  // THE TELLING
   var cave=document.getElementById('cave'),lines=[].slice.call(cave.querySelectorAll('[data-line]')),
       table=document.getElementById('table'),cast=document.getElementById('cast'),descend=document.getElementById('descend'),
       gate=document.getElementById('gate'),told=false,timer=null,idx=0;
-  try{told=localStorage.getItem('nyandor.told')==='1'&&!/[?&]retell\b/.test(location.search);}catch(e){}   // ?retell plays it again
+  try{told=localStorage.getItem('nyandor.told')==='1'&&!/[?&]retell\b/.test(location.search);}catch(e){}
   function remember(){try{localStorage.setItem('nyandor.told','1');}catch(e){}}
   function openGate(scroll){document.body.classList.remove('telling');remember();
-    gate.querySelectorAll('[data-scratch]').forEach(function(el){io?io.observe(el):scratch(el);});
+    var eyes=document.getElementById('vp-eyes');if(eyes)eyes.classList.remove('show','blink');
+    gate.querySelectorAll('[data-scratch]').forEach(function(el){if(!el.closest('.stream'))(io?io.observe(el):scratch(el));});
     if(scroll)setTimeout(function(){gate.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});},60);}
   function showLine(el){el.classList.add('on');scratch(el);}
   function next(){clearTimeout(timer);
     var el=lines[idx];if(!el)return;
     if(el.hasAttribute('data-after-dice')&&!table.dataset.cast){cast.classList.add('on');return;}
     showLine(el);idx++;
-    if(idx<lines.length)timer=setTimeout(next,still?300:Math.max(1900,SCRATCH==='type'?el.textContent.length*TYPE_MS+CLAW_MS+800:el.textContent.length*48));
+    if(idx<lines.length)timer=setTimeout(next,still?300:Math.max(1900,el.textContent.length*TYPE_MS+CLAW_MS+800));
     else{descend.classList.add('on');}}
   function throwDie(d,i){var cube=d.querySelector('.cube');d.classList.add('thrown');
     if(still||!cube.animate){d.classList.add('landed');return;}
@@ -539,35 +727,35 @@ footer a{color:#8f97b3}
     lines.forEach(function(l){l.classList.add('on');});table.classList.add('on');table.dataset.cast=1;
     [].forEach.call(table.querySelectorAll('.die'),function(d){d.classList.add('thrown','landed');});
     descend.classList.add('on');document.body.classList.remove('telling');
-    gate.querySelectorAll('[data-scratch]').forEach(function(el){io?io.observe(el):scratch(el);});
+    gate.querySelectorAll('[data-scratch]').forEach(function(el){if(!el.closest('.stream'))(io?io.observe(el):scratch(el));});
     if(!deepLink)setTimeout(function(){gate.scrollIntoView({block:'start'});},50);}
   else{document.body.classList.add('telling');setTimeout(next,600);}
 
-  // For those who open the console.
   try{console.log('%cHornblower Press · 41 Ink Street, Lower Commerce, Faelspire','font:italic 15px Georgia;color:#e5bd5c');
     console.log('%cSeek the Rhythm. Heed the Numbered Sigil. The mark in the dark is not decoration.','font:13px Georgia;color:#a3abc6');}catch(e){}
 
-  // THE CHOICE.
+  // THE CHOICE
   var portal=document.getElementById('portal'),signoff=document.getElementById('signoff');
   var names={one:'furbidden-voyd',two:'divergent-path',zero:'begin'};
   function choose(id,scroll){
     portal.classList.toggle('chosen',id!=='zero');portal.classList.toggle('newcomer',id==='zero');
-    portal.querySelectorAll('.half').forEach(function(b){b.classList.toggle('picked',b.dataset.stream===id);});
+    portal.querySelectorAll('.choice').forEach(function(b){b.classList.toggle('picked',b.dataset.stream===id);});
     document.querySelectorAll('.stream').forEach(function(s){var on=s.id===id;s.classList.toggle('open',on);if(!on)s.classList.remove('shown');});
+    fireBeam(id);
     var el=document.getElementById(id);
     requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('shown');scratchIn(el);});});
     signoff.hidden=false;history.replaceState(null,'','#'+names[id]);
-    if(scroll)setTimeout(function(){el.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});},still?0:500);}
-  function reset(){portal.classList.remove('chosen','newcomer');portal.querySelectorAll('.half').forEach(function(b){b.classList.remove('picked');});
+    if(scroll)setTimeout(function(){beamWrap.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});},still?0:360);}
+  function reset(){portal.classList.remove('chosen','newcomer');portal.querySelectorAll('.choice').forEach(function(b){b.classList.remove('picked');});
+    beamWrap.classList.remove('on');cancelAnimationFrame(bAnim);
     document.querySelectorAll('.stream').forEach(function(s){s.classList.remove('open','shown');});signoff.hidden=true;
-    history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:still?'auto':'smooth'});}
+    history.replaceState(null,'',location.pathname);gate.scrollIntoView({behavior:still?'auto':'smooth'});}
   document.querySelectorAll('[data-stream]').forEach(function(b){b.addEventListener('click',function(){choose(b.dataset.stream,true);});});
   document.querySelectorAll('[data-switch]').forEach(function(b){b.addEventListener('click',function(){
-    if(b.dataset.switch==='back')return reset();choose(b.dataset.switch,false);window.scrollTo({top:0,behavior:still?'auto':'smooth'});});});
+    if(b.dataset.switch==='back')return reset();choose(b.dataset.switch,true);});});
   var first={'#furbidden-voyd':'one','#divergent-path':'two','#begin':'zero'}[location.hash];if(first)choose(first,false);
 
-  // SIGNAL YOUR PRESENCE: The Faelspiran Hornblower (the Kit list). The form number comes
-  // from Kit > Grow > Landing Pages & Forms. Empty = sign-up hidden, Clowder link only.
+  // SIGNAL YOUR PRESENCE (Kit form 10021835)
   var KIT_FORM_ID='10021835';
   document.querySelectorAll('form.signal').forEach(function(f,i){
     var id='e'+i;
@@ -589,17 +777,18 @@ footer a{color:#8f97b3}
           if(j&&j.status==='success')f.classList.add('sent');else{btn.disabled=false;f.submit();}})
         .catch(function(){btn.disabled=false;f.submit();});});});
 
-  // LIGHT A BEACON: the share sheet on phones, otherwise copy the link.
+  // LIGHT A BEACON
   var url='https://www.thegateofnyandor.com/';
   document.querySelectorAll('.share').forEach(function(b){b.addEventListener('click',function(){
     var done=b.nextElementSibling;
     if(navigator.share){navigator.share({title:'The Gate of Nyandor',text:'Two timestreams. One Voyd.',url:url}).catch(function(){});return;}
     if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){done.style.display='inline';});});});
 
-  // THE MARK IN THE DARK. Unlabeled. It stirs now and then. Those who touch it find the Vale.
-  var sigil=document.getElementById('sigil'),vale=document.getElementById('vale');
+  // THE MARK IN THE DARK -> THE VALE OF HIDDEN WHISPERS
+  var sigil=document.getElementById('sigil'),vale=document.getElementById('vale'),cipher=document.getElementById('vale-cipher');
   if(!still)setInterval(function(){sigil.classList.remove('stir');void sigil.offsetWidth;sigil.classList.add('stir');},14000);
-  sigil.addEventListener('click',function(){vale.classList.add('open');document.getElementById('vale-close').focus();});
+  sigil.addEventListener('click',function(){vale.classList.add('open');document.getElementById('vale-close').focus();
+    if(cipher&&!cipher.dataset.done)scratch(cipher);});
   function closeVale(){vale.classList.remove('open');sigil.focus();}
   document.getElementById('vale-close').addEventListener('click',closeVale);
   vale.addEventListener('click',function(e){if(e.target===vale)closeVale();});

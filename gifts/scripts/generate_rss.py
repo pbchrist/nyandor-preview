@@ -60,6 +60,12 @@ def main() -> None:
     now = datetime(2026, 12, 5, 2, 0, tzinfo=timezone.utc)  # 2026-12-04 6:00 PM PT
     pub = now.strftime("%a, %d %b %Y %H:%M:%S +0000")
 
+    def pub_for(entry):
+        d = entry.get("updated") or entry.get("added")
+        if not d:
+            return pub
+        return datetime.fromisoformat(d).replace(hour=18, tzinfo=timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+
     items = []
     for g in data["guides"]:
         link = f"{SITE_URL}/guides/{g['slug']}.html"
@@ -67,13 +73,16 @@ def main() -> None:
         first = next((products[i] for i in g["products"] if i in products), None)
         image = first["image"] if first else f"{SITE_URL}/css/styles.css"
         desc = f"{g['dek']} See the full guide: {link}"
-        items.append(item_xml(g["title"], link, desc, image, pub, f"guide:{g['slug']}", ["guide", "fantasy gifts"]))
+        items.append(item_xml(g["title"], link, desc, image, pub_for(g), f"guide:{g['slug']}", ["guide", "fantasy gifts"]))
 
     for p in data["products"]:
         link = amazon_url(p["asin"], tag)
         desc = f"{p['blurb']} Check the current price on Amazon."
         cats = [p["category"], p["priceBand"], *p.get("recipients", [])]
-        items.append(item_xml(p["title"], link, desc, p["image"], pub, f"product:{p['asin']}", cats))
+        items.append(item_xml(p["title"], link, desc, p["image"], pub_for(p), f"product:{p['asin']}", cats))
+
+    newest = max([g.get("updated", "") for g in data["guides"]] + [x.get("added", "") for x in data["products"]])
+    build_pub = pub_for({"updated": newest}) if newest else pub
 
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
@@ -84,7 +93,7 @@ def main() -> None:
     <link>{SITE_URL}/</link>
     <description>Curated Amazon gift guides for fantasy readers. Prices live on Amazon.</description>
     <language>en-us</language>
-    <lastBuildDate>{pub}</lastBuildDate>
+    <lastBuildDate>{build_pub}</lastBuildDate>
     <atom:link href="{SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>{html.escape(products['furbidden-voyd']['image'], quote=True)}</url>

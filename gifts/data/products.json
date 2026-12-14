@@ -1210,6 +1210,193 @@
       "authorFeatured": false,
       "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
       "verified": true
+    },
+    {
+      "id": "throne-of-glass-box",
+      "title": "Throne of Glass Paperback Box Set",
+      "blurb": "Sarah J. Maas's Throne of Glass series in one paperback box set from Bloomsbury.",
+      "asin": "163973340X",
+      "url": "https://www.amazon.com/dp/163973340X",
+      "image": "https://m.media-amazon.com/images/I/81jwuvwHg4L._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under100",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "cruel-prince-collectors",
+      "title": "The Cruel Prince: Collector's Edition",
+      "blurb": "A collector's edition of Holly Black's The Cruel Prince, the first book of The Folk of the Air.",
+      "asin": "0316461253",
+      "url": "https://www.amazon.com/dp/0316461253",
+      "image": "https://m.media-amazon.com/images/I/81TecYN7YGL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "one-dark-window-deluxe",
+      "title": "One Dark Window (Deluxe Limited Hardcover Edition) (The Shepherd King, 1)",
+      "blurb": "A deluxe limited hardcover of Rachel Gillig's gothic fantasy One Dark Window.",
+      "asin": "0316597236",
+      "url": "https://www.amazon.com/dp/0316597236",
+      "image": "https://m.media-amazon.com/images/I/816QgMFejfL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "fourth-wing",
+      "title": "Fourth Wing (Standard Edition) (The Empyrean, 1)",
+      "blurb": "Rebecca Yarros's dragon-rider war college romantasy, the first book of The Empyrean.",
+      "asin": "1649374046",
+      "url": "https://www.amazon.com/dp/1649374046",
+      "image": "https://m.media-amazon.com/images/I/91n7p-j5aqL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-07 (title, ISBN-10 and edition confirmed). Image from the Amazon listing.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "onyx-storm",
+      "title": "Onyx Storm (Standard Edition) (The Empyrean, 3)",
+      "blurb": "The third Empyrean book by Rebecca Yarros, for readers who are already caught up.",
+      "asin": "1649377150",
+      "url": "https://www.amazon.com/dp/1649377150",
+      "image": "https://m.media-amazon.com/images/I/81crMlhnQtL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-07 (title, ISBN-10 and edition confirmed). Image from the Amazon listing.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "serpent-and-dove",
+      "title": "Serpent & Dove: A YA Fantasy Romance About Witchcraft in a French-Inspired World",
+      "blurb": "Shelby Mahurin's Serpent & Dove, book one of a witch-and-witch-hunter romance.",
+      "asin": "0062878034",
+      "url": "https://www.amazon.com/dp/0062878034",
+      "image": "https://m.media-amazon.com/images/I/818Pkh2QtaL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon.com listing confirmed 2026-12-07 (title, ISBN-10 and edition) and camelcamelcamel title/image match.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "kindle-knit-cover",
+      "title": "All-New Amazon Kindle Paperwhite and Kindle Colorsoft Cover, Knit Fabric",
+      "blurb": "A lightweight, foldable fabric cover for the newest Kindle Paperwhite and Kindle Colorsoft.",
+      "asin": "B0H6H81H21",
+      "url": "https://www.amazon.com/dp/B0H6H81H21",
+      "image": "https://m.media-amazon.com/images/I/810I+NcUnwL._SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "fourth-wing-board-game",
+      "title": "Fourth Wing: Rise of the Wingleader Board Game",
+      "blurb": "Endless Games' board game inspired by the Empyrean series, for ages 14 and up.",
+      "asin": "B0GDZJQV3B",
+      "url": "https://www.amazon.com/dp/B0GDZJQV3B",
+      "image": "https://m.media-amazon.com/images/I/91Dk90B60zL._SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "rainy-day-candle",
+      "title": "Reading On A Rainy Day Literary Soy Candle (8 oz)",
+      "blurb": "An 8 oz handmade soy candle in a glass jar, labeled for book lovers.",
+      "asin": "B07D3K195W",
+      "url": "https://www.amazon.com/dp/B07D3K195W",
+      "image": "https://m.media-amazon.com/images/I/6196xR6NQjL._SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
+    },
+    {
+      "id": "dragon-dice-metal",
+      "title": "Metal Dragon D&D Polyhedral Dice Set (7 dice, gift case)",
+      "blurb": "A seven-die metal polyhedral set with a dragon design, sold with a gift case.",
+      "asin": "B0FPX4XXJ9",
+      "url": "https://www.amazon.com/dp/B0FPX4XXJ9",
+      "image": "https://m.media-amazon.com/images/I/71nsiRKiWXL._SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Amazon product search listing (in stock, sold by Amazon) and camelcamelcamel title/image match, 2026-12-07.",
+      "verified": true,
+      "added": "2026-12-07"
     }
   ],
   "guides": [
@@ -1411,6 +1598,7 @@
         "related": [
           "gifts-for-dnd-players",
           "gifts-for-fantasy-book-lovers",
+          "valentines-gifts-for-fantasy-readers",
           "fantasy-gifts-for-men",
           "under-25",
           "new-readers",
@@ -1518,6 +1706,7 @@
           "stocking-stuffers-for-fantasy-readers",
           "fantasy-gifts-for-men",
           "gifts-for-fantasy-book-lovers",
+          "valentines-gifts-for-fantasy-readers",
           "under-25",
           "teens",
           "superfan",
@@ -1638,6 +1827,7 @@
         "related": [
           "gifts-for-dnd-players",
           "stocking-stuffers-for-fantasy-readers",
+          "valentines-gifts-for-fantasy-readers",
           "gifts-for-fantasy-book-lovers",
           "superfan",
           "lotr",
@@ -1749,12 +1939,158 @@
         "related": [
           "stocking-stuffers-for-fantasy-readers",
           "gifts-for-dnd-players",
+          "valentines-gifts-for-fantasy-readers",
           "fantasy-gifts-for-men",
           "new-readers",
           "superfan",
           "under-25",
           "teens",
           "lotr"
+        ]
+      }
+    },
+    {
+      "slug": "valentines-gifts-for-fantasy-readers",
+      "title": "Valentine's Gifts for Fantasy Readers",
+      "dek": "Romantasy boxed sets and special editions, Kindles, cozy reading gear, and a few gifts for a partner who plays D&D.",
+      "products": [
+        "kindle-colorsoft",
+        "kindle-paperwhite",
+        "acotar-5",
+        "throne-of-glass-box",
+        "folk-of-the-air",
+        "cruel-prince-collectors",
+        "one-dark-window-deluxe",
+        "fourth-wing",
+        "onyx-storm",
+        "serpent-and-dove",
+        "kindle-knit-cover",
+        "fourth-wing-board-game",
+        "rainy-day-candle",
+        "glocusent-neck-light",
+        "sherpa-throw-blanket",
+        "dnd-players-handbook-2024",
+        "dragon-dice-metal",
+        "heroes-feast"
+      ],
+      "updated": "2026-12-07",
+      "seo": {
+        "keyword": "valentine's gifts for fantasy readers",
+        "seoTitle": "Valentine's Gifts for Fantasy Readers: Romantasy Gifts | Page & Quest",
+        "metaDescription": "Valentine's gifts for fantasy readers: romantasy boxed sets and special editions, Kindles, reading gear and a few D&D gifts for a partner. Every pick has a reason.",
+        "intro": [
+          "Valentine's Day is easy when the person you are shopping for reads romantasy. The best gifts are the series they already love in a better edition, or something that makes reading time nicer. This list starts with the larger gifts, like a Kindle or a boxed set, and ends with smaller ones and a few for a partner who plays D&D.",
+          "Many of these books are written for adults and older teens, and we say so on each pick. Every pick links to its Amazon page, where you can see the current price. We do not show prices because they change."
+        ],
+        "picks": [
+          {
+            "id": "kindle-colorsoft",
+            "why": "A color e-reader is the splurge pick for someone whose shelf is mostly on a screen. It also shows covers and illustrated editions in color."
+          },
+          {
+            "id": "kindle-paperwhite",
+            "why": "The usual upgrade for a reader who still uses a phone or an old Kindle. It has a 7-inch screen and warm light for reading in bed."
+          },
+          {
+            "id": "acotar-5",
+            "why": "A five-book paperback set of A Court of Thorns and Roses, the faerie romantasy many readers start with. It is written for adults and older teens, so check the age first."
+          },
+          {
+            "id": "throne-of-glass-box",
+            "why": "Sarah J. Maas's other big series, with an assassin heroine, court intrigue and a romance that builds over many books. A box set is a long gift for a reader who likes to start at book one."
+          },
+          {
+            "id": "folk-of-the-air",
+            "why": "Holly Black's complete trilogy in one boxed set, with a sharp enemies-to-lovers romance in a cruel faerie court. It suits older teens and adults."
+          },
+          {
+            "id": "cruel-prince-collectors",
+            "why": "A collector's edition of the first Folk of the Air book. A good fit if they already own the paperbacks and you want something that looks better on a shelf."
+          },
+          {
+            "id": "one-dark-window-deluxe",
+            "why": "A deluxe limited hardcover of a gothic fantasy with a romance thread. It reads darker than most romantasy, so it fits a reader who likes moody settings."
+          },
+          {
+            "id": "fourth-wing",
+            "why": "The dragon-rider war college book that made romantasy a mainstream conversation. It is an adult novel with violence and explicit scenes, so skip it for younger readers."
+          },
+          {
+            "id": "onyx-storm",
+            "why": "Book three of The Empyrean, for the reader who is already caught up. Give it with the earlier books only if you know they do not own them."
+          },
+          {
+            "id": "serpent-and-dove",
+            "why": "A YA romance between a witch and a witch hunter who are forced to marry. It is an easier pick for teens and for readers who want romance with less heat."
+          },
+          {
+            "id": "kindle-knit-cover",
+            "why": "A fabric cover made for the newest Paperwhite and Colorsoft. A small add-on if you are giving one of the Kindles above."
+          },
+          {
+            "id": "fourth-wing-board-game",
+            "why": "A board game inspired by the Empyrean series, rated for ages 14 and up. It is a way to share the fandom on a game night with a partner who does not read as much."
+          },
+          {
+            "id": "rainy-day-candle",
+            "why": "A soy candle for the reading chair. It is a quiet add-on to a book rather than a gift on its own."
+          },
+          {
+            "id": "glocusent-neck-light",
+            "why": "A hands-free neck light for reading in bed. It points the light at the page, which is handy when someone else wants the room dark."
+          },
+          {
+            "id": "sherpa-throw-blanket",
+            "why": "A soft sherpa fleece throw for the couch or the reading chair. Pair it with a book or one of the sets above."
+          },
+          {
+            "id": "dnd-players-handbook-2024",
+            "why": "For a partner who plays D&D or wants to start. It is the core rulebook for the 2024 edition and what most players need first."
+          },
+          {
+            "id": "dragon-dice-metal",
+            "why": "A seven-die metal dragon set that comes with a gift case. A small add-on for a D&D player who already has the books."
+          },
+          {
+            "id": "heroes-feast",
+            "why": "An official D&D cookbook, so a couple can cook a dinner from the game. Good for a partner who already has more dice than shelf space."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What are good Valentine's gifts for fantasy readers?",
+            "a": "A boxed set or special edition of a series they already love, such as A Court of Thorns and Roses, The Folk of the Air or The Empyrean, is the safest pick. A Kindle, a cover, a candle and a blanket work for readers who like to settle in with a book."
+          },
+          {
+            "q": "What are romantasy gifts?",
+            "a": "Romantasy is fantasy built around a central romance, like the books by Sarah J. Maas, Holly Black and Rebecca Yarros. Romantasy gifts are the books themselves, collector's editions, and things for reading time."
+          },
+          {
+            "q": "What if they already own the books?",
+            "a": "Give a collector's edition, a better way to read (a Kindle or a cover), or something for the reading chair, like a candle, a neck light or a throw blanket. If you do not know what they own, ask a friend or check their shelf first."
+          },
+          {
+            "q": "Are these books for teens?",
+            "a": "Not all of them. Serpent & Dove and The Folk of the Air are YA. A Court of Thorns and Roses, Throne of Glass, Fourth Wing and Onyx Storm are written for older teens and adults and contain mature content, so check the age and your own comfort first."
+          },
+          {
+            "q": "What can I give a partner who plays D&D?",
+            "a": "The 2024 Player's Handbook if they are starting, a dice set if they already play, or the Heroes' Feast cookbook for a game-night dinner. The D&D guide has more options."
+          },
+          {
+            "q": "Do you show prices?",
+            "a": "No. Amazon prices change, so each button opens the live Amazon listing. Check the price there before you buy."
+          }
+        ],
+        "related": [
+          "gifts-for-fantasy-book-lovers",
+          "superfan",
+          "gifts-for-dnd-players",
+          "fantasy-gifts-for-men",
+          "stocking-stuffers-for-fantasy-readers",
+          "new-readers",
+          "teens",
+          "under-25"
         ]
       }
     }

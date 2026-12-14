@@ -23,6 +23,13 @@ BASE = SITE + "/gifts"
 OG_IMAGE = SITE + "/assets/og-gate.jpg"
 UPDATED_ISO = "2026-12-04"
 UPDATED_HUMAN = "December 4, 2026"
+HOME_UPDATED_ISO = "2026-12-07"  # index.html gained the Valentine's guide link
+
+
+def human_date(iso: str) -> str:
+    import datetime
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.strftime('%B')} {d.day}, {d.year}"
 DISCLOSURE = ("As an Amazon Associate I earn from qualifying purchases. If you buy through a link on this page, "
               "Page &amp; Quest may earn a small commission at no extra cost to you.")
 
@@ -138,7 +145,7 @@ def build_new(guide, by_id, guides_by_slug):
             {"@type": "ListItem", "position": 1, "name": "Page & Quest", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": guide["title"], "item": canon}]},
         {"@type": "WebPage", "@id": canon, "url": canon, "name": seo["seoTitle"], "description": seo["metaDescription"],
-         "inLanguage": "en-US", "dateModified": UPDATED_ISO, "isPartOf": {"@type": "WebSite", "name": "Page & Quest", "url": BASE + "/"}},
+         "inLanguage": "en-US", "dateModified": guide.get("updated", UPDATED_ISO), "isPartOf": {"@type": "WebSite", "name": "Page & Quest", "url": BASE + "/"}},
         item_list(guide, by_id, canon),
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q["q"], "acceptedAnswer": {"@type": "Answer", "text": q["a"]}} for q in faq]},
     ]
@@ -158,6 +165,8 @@ def build_new(guide, by_id, guides_by_slug):
 {FONTS}
   <link rel="alternate" type="application/rss+xml" title="Page &amp; Quest gift guides" href="rss.xml">
   {ld}
+  <!-- visitor counter (XKey), gifts pages only -->
+  <script defer data-site="8IEpiZjHQJ" src="https://xkey.co.uk/a.js"></script>
 </head>
 <body data-page="guide-static" data-guide="{e(slug)}" data-base="">
 {NAV}
@@ -166,7 +175,7 @@ def build_new(guide, by_id, guides_by_slug):
     <div class="wrap guide-intro">
       <p class="breadcrumb"><a href="index.html">Page &amp; Quest</a> › Gift guide</p>
       <h1>{e(guide["title"])}</h1>
-      <p class="updated">Updated {UPDATED_HUMAN} · {len(picks)} picks</p>
+      <p class="updated">Updated {human_date(guide.get("updated", UPDATED_ISO)) if guide.get("updated") else UPDATED_HUMAN} · {len(picks)} picks</p>
       <p class="disclosure"><strong>Disclosure:</strong> {DISCLOSURE}</p>
       {intro}
     </div>
@@ -215,8 +224,8 @@ def patch_old(guide, by_id, guides_by_slug, related):
 
 
 def sitemap(guides):
-    urls = [(BASE + "/", "1.0"), (BASE + "/about.html", "0.3")] + [(f"{BASE}/guides/{g['slug']}.html", "0.9" if g.get("seo") else "0.7") for g in guides]
-    body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{UPDATED_ISO}</lastmod><priority>{p}</priority></url>" for u, p in urls)
+    urls = [(BASE + "/", "1.0", HOME_UPDATED_ISO), (BASE + "/about.html", "0.3", UPDATED_ISO)] + [(f"{BASE}/guides/{g['slug']}.html", "0.9" if g.get("seo") else "0.7", g.get("updated", UPDATED_ISO)) for g in guides]
+    body = "\n".join(f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod><priority>{p}</priority></url>" for u, p, lm in urls)
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "\n</urlset>\n")
 
 
@@ -230,7 +239,7 @@ def main():
         "under-25": ["stocking-stuffers-for-fantasy-readers", "gifts-for-dnd-players", "new-readers", "teens", "lotr", "superfan", "fantasy-gifts-for-men", "gifts-for-fantasy-book-lovers"],
         "teens": ["gifts-for-dnd-players", "stocking-stuffers-for-fantasy-readers", "new-readers", "under-25", "lotr", "superfan", "gifts-for-fantasy-book-lovers", "fantasy-gifts-for-men"],
         "new-readers": ["gifts-for-fantasy-book-lovers", "stocking-stuffers-for-fantasy-readers", "teens", "under-25", "lotr", "superfan", "fantasy-gifts-for-men", "gifts-for-dnd-players"],
-        "superfan": ["fantasy-gifts-for-men", "gifts-for-fantasy-book-lovers", "lotr", "gifts-for-dnd-players", "stocking-stuffers-for-fantasy-readers", "under-25", "new-readers", "teens"],
+        "superfan": ["fantasy-gifts-for-men", "valentines-gifts-for-fantasy-readers", "gifts-for-fantasy-book-lovers", "lotr", "gifts-for-dnd-players", "stocking-stuffers-for-fantasy-readers", "under-25", "new-readers", "teens"],
     }
     for g in guides:
         for pid in g["products"]:

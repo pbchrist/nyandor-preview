@@ -229,3 +229,45 @@
       console.error(err);
     });
 })();
+
+
+// Subtle living starfield matching thegateofnyandor.com
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.createElement("canvas");
+  cv.id = "pq-sky";
+  cv.setAttribute("aria-hidden", "true");
+  document.body.insertBefore(cv, document.body.firstChild);
+  var ctx = cv.getContext("2d");
+  if (!ctx) return;
+  var stars = [], w = 0, h = 0, dpr = 1;
+  function fit() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.width = Math.round(innerWidth * dpr);
+    h = cv.height = Math.round(innerHeight * dpr);
+    var n = Math.min(180, Math.max(70, Math.round((innerWidth * innerHeight) / 9500)));
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      var z = Math.random();
+      stars.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, z: z, r: 0.45 + z * 1.15, o: 0.25 + z * 0.55, p: Math.random() * 6.283, tw: 0.0005 + Math.random() * 0.0012, vy: -(0.04 + z * 0.12) });
+    }
+  }
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (document.hidden) return;
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.y += s.vy;
+      if (s.y < -4) { s.y = innerHeight + 4; s.x = Math.random() * innerWidth; }
+      ctx.globalAlpha = s.o * (0.65 + 0.35 * Math.sin(t * s.tw + s.p));
+      ctx.fillStyle = s.z > 0.78 ? "#f6e7c2" : "#dde5ff";
+      var rr = s.r * dpr;
+      ctx.fillRect(s.x * dpr - rr, s.y * dpr - rr, rr * 2, rr * 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+  fit();
+  addEventListener("resize", fit);
+  requestAnimationFrame(draw);
+})();
