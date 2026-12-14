@@ -1,0 +1,1762 @@
+{
+  "generated": "2026-12-04",
+  "timezone": "America/Los_Angeles",
+  "amazonTagConfig": "js/config.js",
+  "note": "All ASINs and URLs were verified on 2026-12-02 from Amazon product search or a live Amazon page. Prices are not shown on the site because they change; priceBand reflects the live price that day. Ratings are included only when a live product page was opened. Products added 2026-12-04 were each confirmed on a live Amazon product page (title, image, availability). Ratings and review counts are not shown, and the site shows no prices.",
+  "products": [
+    {
+      "id": "furbidden-voyd",
+      "title": "The Furbidden Voyd: The Gate of Nyandor, Book One",
+      "blurb": "Patrick Christell's all-cat epic: Sory'n fails her Assessment and walks a forbidden path through the Voyd. A strong start for readers who want something new.",
+      "asin": "B0G5Z7HNQK",
+      "url": "https://www.amazon.com/dp/B0G5Z7HNQK",
+      "image": "https://www.thegateofnyandor.com/assets/furbidden-voyd-720.webp",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader",
+        "superfan"
+      ],
+      "featured": true,
+      "authorFeatured": true,
+      "rating": 5.0,
+      "reviewCount": 9,
+      "source": "Live Amazon product page, 2026-12-02. Cover from thegateofnyandor.com.",
+      "verified": true
+    },
+    {
+      "id": "divergent-path",
+      "title": "The Divergent Path: The Gate of Nyandor, Book Two",
+      "blurb": "The sibling timestream: Sory'n passes the Assessment, then watches another life bleed into this one. Reads on its own; hits harder after Book One.",
+      "asin": "B0GDM8QB5H",
+      "url": "https://www.amazon.com/dp/B0GDM8QB5H",
+      "image": "https://www.thegateofnyandor.com/assets/divergent-path-720.webp",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen",
+        "superfan"
+      ],
+      "featured": true,
+      "authorFeatured": true,
+      "source": "Amazon listing confirmed 2026-12-02. Cover from thegateofnyandor.com. Rating left off; live page was blocked on a later fetch.",
+      "verified": true
+    },
+    {
+      "id": "lotr-3-paperback",
+      "title": "The Lord of the Rings 3-Book Paperback Box Set",
+      "blurb": "The Fellowship, The Two Towers, and The Return of the King in one paperback set from Clarion Books. The classic gift for almost any fantasy reader.",
+      "asin": "0358439191",
+      "url": "https://www.amazon.com/dp/0358439191",
+      "image": "https://m.media-amazon.com/images/I/61cP8-CI40L._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult",
+        "new-reader",
+        "superfan"
+      ],
+      "featured": true,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "hobbit-lotr-boxed",
+      "title": "The Hobbit and The Lord of the Rings Boxed Set",
+      "blurb": "Four-book paperback set: The Hobbit plus the trilogy, in the familiar William Morrow anniversary edition.",
+      "asin": "0547928181",
+      "url": "https://www.amazon.com/dp/0547928181",
+      "image": "https://m.media-amazon.com/images/I/71Mv51N0XmL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "hobbit-lotr-pocket",
+      "title": "The Hobbit and The Lord of the Rings: Deluxe Pocket Boxed Set",
+      "blurb": "A compact four-volume pocket set. Easy to wrap, easy to travel with, still the whole journey.",
+      "asin": "0544445783",
+      "url": "https://www.amazon.com/dp/0544445783",
+      "image": "https://m.media-amazon.com/images/I/61f5qt8LhhL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "hobbit-lotr-alan-lee",
+      "title": "The Hobbit & The Lord of the Rings Illustrated by Alan Lee Box Set",
+      "blurb": "The deluxe illustrated edition with Alan Lee's paintings. A splurge for someone who already owns a reading copy.",
+      "asin": "0063451964",
+      "url": "https://www.amazon.com/dp/0063451964",
+      "image": "https://m.media-amazon.com/images/I/91ec5cgSTkL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under100",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "the-hobbit",
+      "title": "The Hobbit",
+      "blurb": "Tolkien's shorter adventure, and the gentlest way into Middle-earth. A safe first fantasy gift for teens and new readers.",
+      "asin": "0395071224",
+      "url": "https://www.amazon.com/dp/0395071224",
+      "image": "https://m.media-amazon.com/images/I/71mK6W2wMrL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "new-reader",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "asoiaf-5",
+      "title": "A Game of Thrones 5-Book Boxed Set (A Song of Ice and Fire)",
+      "blurb": "George R. R. Martin's five published novels in one boxed set. For readers who want a long, political epic.",
+      "asin": "0345535529",
+      "url": "https://www.amazon.com/dp/0345535529",
+      "image": "https://m.media-amazon.com/images/I/81T+mTScA8L._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "harry-potter-17",
+      "title": "Harry Potter Paperback Box Set (Books 1–7)",
+      "blurb": "The official Scholastic paperback set of all seven books. Still the default gift for a teen who is just getting started.",
+      "asin": "0545162076",
+      "url": "https://www.amazon.com/dp/0545162076",
+      "image": "https://m.media-amazon.com/images/I/81GJMtnxqDL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under100",
+      "recipients": [
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "acotar-5",
+      "title": "A Court of Thorns and Roses Paperback Box Set (5 books)",
+      "blurb": "Sarah J. Maas's five-book set from Bloomsbury. A frequent request from adult and older-teen romantasy readers.",
+      "asin": "1639730192",
+      "url": "https://www.amazon.com/dp/1639730192",
+      "image": "https://m.media-amazon.com/images/I/814MA2SBd4L._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "his-dark-materials",
+      "title": "His Dark Materials 3-Book Paperback Boxed Set",
+      "blurb": "The Golden Compass, The Subtle Knife, and The Amber Spyglass. A sharp, complete trilogy for teens and adults.",
+      "asin": "0440419514",
+      "url": "https://www.amazon.com/dp/0440419514",
+      "image": "https://m.media-amazon.com/images/I/914hf3JUwJL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "new-reader",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "percy-jackson-5",
+      "title": "Percy Jackson and the Olympians 5-Book Paperback Boxed Set",
+      "blurb": "Rick Riordan's original five-book cycle, with a poster, from Disney Hyperion. A reliable teen starter set.",
+      "asin": "1368098045",
+      "url": "https://www.amazon.com/dp/1368098045",
+      "image": "https://m.media-amazon.com/images/I/71pW8ShEc7L._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "heroes-of-olympus",
+      "title": "The Heroes of Olympus Paperback Boxed Set, 10th Anniversary Edition",
+      "blurb": "The five-book sequel cycle to Percy Jackson. A strong next step for a teen who already finished the first series.",
+      "asin": "1368053092",
+      "url": "https://www.amazon.com/dp/1368053092",
+      "image": "https://m.media-amazon.com/images/I/81p6PiiJTxL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under25",
+      "recipients": [
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "trials-of-apollo",
+      "title": "The Trials of Apollo 5-Book Paperback Boxed Set",
+      "blurb": "The complete five-book Apollo cycle. For the teen who has already run through Camp Half-Blood once or twice.",
+      "asin": "1368024130",
+      "url": "https://www.amazon.com/dp/1368024130",
+      "image": "https://m.media-amazon.com/images/I/81IsauutYNL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "kane-chronicles",
+      "title": "The Kane Chronicles Paperback Box Set",
+      "blurb": "Riordan's Egyptian trilogy, plus a graphic-novel sampler. A good side path for a Percy Jackson reader.",
+      "asin": "1368013619",
+      "url": "https://www.amazon.com/dp/1368013619",
+      "image": "https://m.media-amazon.com/images/I/91W4zoHBUZL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "folk-of-the-air",
+      "title": "The Folk of the Air Complete Paperback Boxed Set",
+      "blurb": "Holly Black's complete trilogy, starting with The Cruel Prince. Sharp, courtly fantasy for older teens and adults.",
+      "asin": "0316582085",
+      "url": "https://www.amazon.com/dp/0316582085",
+      "image": "https://m.media-amazon.com/images/I/818Yv10+etL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "wings-of-fire-gn",
+      "title": "Wings of Fire Graphic Novels #1–#4 Box Set",
+      "blurb": "Four graphic-novel adaptations of Tui T. Sutherland's dragon series. A strong pick for younger teens who like visual stories.",
+      "asin": "1338796879",
+      "url": "https://www.amazon.com/dp/1338796879",
+      "image": "https://m.media-amazon.com/images/I/81DRCBLjapL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "art-of-lotr",
+      "title": "The Art of The Lord of the Rings by J.R.R. Tolkien",
+      "blurb": "Tolkien's own illustrations, maps, and sketches, collected in one William Morrow volume. A gift that sits well on a coffee table.",
+      "asin": "0544636341",
+      "url": "https://www.amazon.com/dp/0544636341",
+      "image": "https://m.media-amazon.com/images/I/71ioSFIqR9L._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "atlas-tolkien",
+      "title": "Atlas of Tolkien Deluxe Edition",
+      "blurb": "An illustrated guide to the maps of Middle-earth. For the reader who traces journeys with a finger on the page.",
+      "asin": "1667207733",
+      "url": "https://www.amazon.com/dp/1667207733",
+      "image": "https://m.media-amazon.com/images/I/81VsM+6o5eL._SL1500_.jpg",
+      "category": "maps",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "dictionary-tolkien",
+      "title": "A Dictionary of Tolkien Deluxe Edition",
+      "blurb": "A compact illustrated reference to people, places, and terms. An inexpensive add-on for a Tolkien fan.",
+      "asin": "1667207741",
+      "url": "https://www.amazon.com/dp/1667207741",
+      "image": "https://m.media-amazon.com/images/I/71KFCcJyFcL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "home-box-4",
+      "title": "The History of Middle-earth Box Set #4",
+      "blurb": "Morgoth’s Ring, The War of the Jewels, The Peoples of Middle-earth, and the Index. Deep-cut reading for a committed Tolkien reader.",
+      "asin": "006339085X",
+      "url": "https://www.amazon.com/dp/006339085X",
+      "image": "https://m.media-amazon.com/images/I/818LtwROArL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under100",
+      "recipients": [
+        "superfan",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "kindle-32gb",
+      "title": "Amazon Kindle 32GB (all-new), 6-inch display",
+      "blurb": "The current basic Kindle: thinner aluminum body, 6-inch glare-free screen, no lockscreen ads on this listing. A solid first e-reader.",
+      "asin": "B0FZDCHT4J",
+      "url": "https://www.amazon.com/dp/B0FZDCHT4J",
+      "image": "https://m.media-amazon.com/images/I/51CmCmvn94L._AC_SL1500_.jpg",
+      "category": "e-readers",
+      "priceBand": "over100",
+      "recipients": [
+        "adult",
+        "new-reader",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "kindle-paperwhite",
+      "title": "Amazon Kindle Paperwhite 16GB (newest model)",
+      "blurb": "The 7-inch waterproof Paperwhite with warm light and weeks of battery. The usual upgrade gift for someone who already reads on a phone.",
+      "asin": "B0GHTD6Q5C",
+      "url": "https://www.amazon.com/dp/B0GHTD6Q5C",
+      "image": "https://m.media-amazon.com/images/I/61mUPskG7WL._AC_SL1500_.jpg",
+      "category": "e-readers",
+      "priceBand": "over100",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "kindle-colorsoft",
+      "title": "Amazon Kindle Colorsoft 16GB (newest model)",
+      "blurb": "A 7-inch color e-reader for comics, graphic novels, and highlighted pages. A splurge for a reader who wants more than black and white.",
+      "asin": "B0GHT5P56N",
+      "url": "https://www.amazon.com/dp/B0GHT5P56N",
+      "image": "https://m.media-amazon.com/images/I/61K75qqgLdL._AC_SL1500_.jpg",
+      "category": "e-readers",
+      "priceBand": "over100",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "glocusent-clip-light",
+      "title": "Glocusent 12-LED Clip-On Book Light",
+      "blurb": "A rechargeable USB-C clip light with multiple colors and brightness levels. A practical, inexpensive gift that almost any reader can use.",
+      "asin": "B0GT95FPMV",
+      "url": "https://www.amazon.com/dp/B0GT95FPMV",
+      "image": "https://m.media-amazon.com/images/I/714gZVLHtfL._AC_SL1500_.jpg",
+      "category": "book-lights",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "glocusent-neck-light",
+      "title": "Glocusent Book Light & Neck Light",
+      "blurb": "A hands-free neck light for reading in bed. Useful when a clip-on light will not stay put on a thick hardcover.",
+      "asin": "B0GRVD5JS1",
+      "url": "https://www.amazon.com/dp/B0GRVD5JS1",
+      "image": "https://m.media-amazon.com/images/I/71ukSFzD1HL._AC_SL1500_.jpg",
+      "category": "book-lights",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "lux86-book-light",
+      "title": "86lux Rechargeable Book Light",
+      "blurb": "A compact clip-on light with three color modes and stepless dimming. Small enough to keep in a bag.",
+      "asin": "B0D5D1ZMR8",
+      "url": "https://www.amazon.com/dp/B0D5D1ZMR8",
+      "image": "https://m.media-amazon.com/images/I/71X25GJypQL._AC_SL1500_.jpg",
+      "category": "book-lights",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "vfine-bookends",
+      "title": "VFINE Heavy Metal Bookends (1 pair)",
+      "blurb": "Simple black steel bookends that actually hold a heavy set upright. Unflashy, and that is the point.",
+      "asin": "B08RPB6LRS",
+      "url": "https://www.amazon.com/dp/B08RPB6LRS",
+      "image": "https://m.media-amazon.com/images/I/51plAiV3niL._AC_SL1500_.jpg",
+      "category": "bookends",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "maxgear-bookends",
+      "title": "MaxGear Heavy-Duty Metal Bookends (2 pairs)",
+      "blurb": "Four painted metal bookends for a longer shelf. A practical gift if someone just brought home a boxed set.",
+      "asin": "B077ZRMJ83",
+      "url": "https://www.amazon.com/dp/B077ZRMJ83",
+      "image": "https://m.media-amazon.com/images/I/61qq-kotE3L._AC_SL1500_.jpg",
+      "category": "bookends",
+      "priceBand": "under15",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "acrylic-bookends",
+      "title": "Suneerplay Acrylic Bookends (4 pieces)",
+      "blurb": "Clear acrylic holders that disappear on a shelf. Good when the books themselves are the decoration.",
+      "asin": "B0FVDX6CQF",
+      "url": "https://www.amazon.com/dp/B0FVDX6CQF",
+      "image": "https://m.media-amazon.com/images/I/51GsuXGqSiL._AC_SL1500_.jpg",
+      "category": "bookends",
+      "priceBand": "under15",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "ciaraq-teal-dice",
+      "title": "CiaraQ Translucent Teal 7-Piece Dice Set",
+      "blurb": "A complete polyhedral set with a bag, in a clear teal. An easy, inexpensive gift for a D&D night.",
+      "asin": "B0CB573YLV",
+      "url": "https://www.amazon.com/dp/B0CB573YLV",
+      "image": "https://m.media-amazon.com/images/I/91mFzpDEwmL._AC_SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "haxtec-metal-dice",
+      "title": "Haxtec Blood-Splattered Metal D&D Dice Set",
+      "blurb": "Seven antique-finish metal dice with a leather bag. A sturdier, more collectible set than basic plastic.",
+      "asin": "B09NY4CJ9X",
+      "url": "https://www.amazon.com/dp/B09NY4CJ9X",
+      "image": "https://m.media-amazon.com/images/I/71DwV31jAxL._AC_SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "superfan",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "ciaraq-182-dice",
+      "title": "CiaraQ 182-Piece Polyhedral Dice Bundle (26 sets)",
+      "blurb": "Twenty-six complete 7-piece sets. Built for a table that needs a set for every player, or a dungeon master who shares dice.",
+      "asin": "B09HH87PKF",
+      "url": "https://www.amazon.com/dp/B09HH87PKF",
+      "image": "https://m.media-amazon.com/images/I/819OPR7t7RL._AC_SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "heroes-feast",
+      "title": "Heroes' Feast Legends of the Table (Official D&D Cookbook)",
+      "blurb": "An official Dungeons & Dragons cookbook from Ten Speed Press. For the friend who already has more dice than shelf space.",
+      "asin": "0593838270",
+      "url": "https://www.amazon.com/dp/0593838270",
+      "image": "https://m.media-amazon.com/images/I/81LB+afnkfL._SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "lotr-pint-glass",
+      "title": "Officially Licensed Map of Middle-earth Pint Glass",
+      "blurb": "A 16-ounce pint glass laser-engraved with a map of Middle-earth, licensed by Middle-earth Enterprises.",
+      "asin": "B0GVW496X2",
+      "url": "https://www.amazon.com/dp/B0GVW496X2",
+      "image": "https://m.media-amazon.com/images/I/61F4c2pFwRL._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "vyrana-dragon-bookmarks",
+      "title": "VYRANA Fantasy Dragon Metal Bookmarks (set of 4)",
+      "blurb": "Four elemental dragon designs in metal. A small, wrap-ready gift for a fantasy reader.",
+      "asin": "B0FSZCHDT8",
+      "url": "https://www.amazon.com/dp/B0FSZCHDT8",
+      "image": "https://m.media-amazon.com/images/I/81Z1VRyBGML._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "dragon-sword-bookmark",
+      "title": "Dragon Sword Tassel Bookmark",
+      "blurb": "A metal sword-and-dragon bookmark with a chain tassel. Decorative, and it stays put in a hardcover.",
+      "asin": "B0FB457NGL",
+      "url": "https://www.amazon.com/dp/B0FB457NGL",
+      "image": "https://m.media-amazon.com/images/I/61aqVAmL6XL._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "verified": true
+    },
+    {
+      "id": "dnd-players-handbook-2024",
+      "title": "Dungeons & Dragons 2024 Player's Handbook",
+      "blurb": "The core rulebook for the revised 2024 edition of Dungeons & Dragons, covering character creation and the rules every player uses.",
+      "asin": "0786969512",
+      "url": "https://www.amazon.com/dp/0786969512",
+      "image": "https://m.media-amazon.com/images/I/71uMMLxNz2L._AC_SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "dnd-dungeon-masters-guide-2024",
+      "title": "Dungeons & Dragons 2024 Dungeon Master's Guide",
+      "blurb": "The 2024 core rulebook for the person running the game: building adventures, running sessions, and handing out treasure.",
+      "asin": "0786969520",
+      "url": "https://www.amazon.com/dp/0786969520",
+      "image": "https://m.media-amazon.com/images/I/71e5LFV8g0L._AC_SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "dnd-monster-manual-2024",
+      "title": "Dungeons & Dragons 2024 Monster Manual",
+      "blurb": "The 2024 core rulebook of creatures, with stat blocks and lore a Dungeon Master reaches for every session.",
+      "asin": "0786969547",
+      "url": "https://www.amazon.com/dp/0786969547",
+      "image": "https://m.media-amazon.com/images/I/71dFrIDNTKL._AC_SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "fizbans-treasury-of-dragons",
+      "title": "Fizban's Treasury of Dragons (Dungeons & Dragons)",
+      "blurb": "A Dungeons & Dragons sourcebook that is entirely about dragons: lore, character options, and dragon stat blocks.",
+      "asin": "0786967293",
+      "url": "https://www.amazon.com/dp/0786967293",
+      "image": "https://m.media-amazon.com/images/I/81QvC4Pe9uL._AC_SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "heroes-feast-flavors",
+      "title": "Heroes' Feast: Flavors of the Multiverse (Official D&D Cookbook)",
+      "blurb": "An official Dungeons & Dragons cookbook with recipes inspired by the game's worlds.",
+      "asin": "198486131X",
+      "url": "https://www.amazon.com/dp/198486131X",
+      "image": "https://m.media-amazon.com/images/I/81QYmRfL9HL._SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "forged-dice-tray",
+      "title": "Forged Dice Co. 14-Inch Double-Sided Dice Tray",
+      "blurb": "A dice tray with a removable, reversible neoprene mat that keeps rolls on the table and quiets metal dice.",
+      "asin": "B07JQ9Q896",
+      "url": "https://www.amazon.com/dp/B07JQ9Q896",
+      "image": "https://m.media-amazon.com/images/I/81w93aD1IEL._AC_SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "dragon-egg-dice",
+      "title": "7-Piece D&D Dice Set with 3D-Printed Dragon Egg",
+      "blurb": "A seven-piece polyhedral dice set that comes with a 3D-printed dragon egg to keep on the desk.",
+      "asin": "B0D9PCZ393",
+      "url": "https://www.amazon.com/dp/B0D9PCZ393",
+      "image": "https://m.media-amazon.com/images/I/71f35MEJ5qL._AC_SL1500_.jpg",
+      "category": "dice",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "young-adventurers-box-1",
+      "title": "The Young Adventurer's Collection Box Set 1 (Dungeons & Dragons, 4 books)",
+      "blurb": "Four Dungeons & Dragons guidebooks for younger players: Monsters & Creatures, Warriors & Weapons, Dungeons & Tombs, and Wizards & Spells.",
+      "asin": "1984859544",
+      "url": "https://www.amazon.com/dp/1984859544",
+      "image": "https://m.media-amazon.com/images/I/81PROKJTLUL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "cat-page-holder",
+      "title": "Cat Book Page Holder (Thumb Page Spreader)",
+      "blurb": "A 3.5-inch thumb page holder in a cat shape that keeps a book open for one-handed reading.",
+      "asin": "B0DT4Z4BF4",
+      "url": "https://www.amazon.com/dp/B0DT4Z4BF4",
+      "image": "https://m.media-amazon.com/images/I/61nmK086G+L._AC_SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "walnut-page-holder",
+      "title": "Walnut Wood Thumb Book Page Holder",
+      "blurb": "A smooth wooden thumb holder for reading with one hand.",
+      "asin": "B0D479TTP9",
+      "url": "https://www.amazon.com/dp/B0D479TTP9",
+      "image": "https://m.media-amazon.com/images/I/81nVMk00qjL._AC_SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "sticky-page-tabs",
+      "title": "ELII 800-Piece Transparent Sticky Page Tabs",
+      "blurb": "Writable, transparent page markers for flagging a favorite passage without marking the page.",
+      "asin": "B09ZF3Y1C5",
+      "url": "https://www.amazon.com/dp/B09ZF3Y1C5",
+      "image": "https://m.media-amazon.com/images/I/61EGaYjNEgL._AC_SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "dragon-kindle-charm",
+      "title": "Dragon Buddy Charm for Kindle and E-Readers",
+      "blurb": "A small peeking-dragon charm for a Kindle or other e-reader.",
+      "asin": "B0H2YP798S",
+      "url": "https://www.amazon.com/dp/B0H2YP798S",
+      "image": "https://m.media-amazon.com/images/I/61DcY6E5oFL._AC_SL1001_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "book-sleeve-zip",
+      "title": "Zippered Padded Book Sleeve for Paperbacks",
+      "blurb": "A three-layer padded zip sleeve that protects a paperback or standard hardcover in a bag.",
+      "asin": "B0H9511S82",
+      "url": "https://www.amazon.com/dp/B0H9511S82",
+      "image": "https://m.media-amazon.com/images/I/81GcDfZUZDL._AC_SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "sherpa-throw-blanket",
+      "title": "Bedsure Sherpa Fleece Throw Blanket",
+      "blurb": "A soft sherpa fleece throw for the couch or the reading chair.",
+      "asin": "B0158EQJSY",
+      "url": "https://www.amazon.com/dp/B0158EQJSY",
+      "image": "https://m.media-amazon.com/images/I/91pivOofzNL._AC_SL1500_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "herbal-tea-sampler",
+      "title": "VAHDAM Herbal Loose Leaf Tea Sampler (9 Blends)",
+      "blurb": "A sampler of nine herbal loose-leaf tea blends.",
+      "asin": "B0F5VQN2NR",
+      "url": "https://www.amazon.com/dp/B0F5VQN2NR",
+      "image": "https://m.media-amazon.com/images/I/81qQ4V4zZoL._SL1254_.jpg",
+      "category": "reading-gear",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "last-unicorn",
+      "title": "The Last Unicorn by Peter S. Beagle",
+      "blurb": "A classic fantasy novel about a unicorn who learns she may be the last of her kind and sets out to find the others.",
+      "asin": "0451450523",
+      "url": "https://www.amazon.com/dp/0451450523",
+      "image": "https://m.media-amazon.com/images/I/91HdWxrG4wL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "way-of-kings",
+      "title": "The Way of Kings (The Stormlight Archive, Book 1)",
+      "blurb": "Brandon Sanderson's epic fantasy, the first book of The Stormlight Archive.",
+      "asin": "0765365278",
+      "url": "https://www.amazon.com/dp/0765365278",
+      "image": "https://m.media-amazon.com/images/I/81pJXhRLdoL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "eye-of-the-world",
+      "title": "The Eye of the World (The Wheel of Time, Book 1)",
+      "blurb": "Robert Jordan's long-running epic fantasy begins here, with Book 1 of The Wheel of Time.",
+      "asin": "0812511816",
+      "url": "https://www.amazon.com/dp/0812511816",
+      "image": "https://m.media-amazon.com/images/I/81tBoQP5V+L._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "name-of-the-wind",
+      "title": "The Name of the Wind (The Kingkiller Chronicle, Book 1)",
+      "blurb": "Patrick Rothfuss's first Kingkiller Chronicle novel, told as the hero's own account of his life.",
+      "asin": "0756404746",
+      "url": "https://www.amazon.com/dp/0756404746",
+      "image": "https://m.media-amazon.com/images/I/91UzPegYyjL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "the-last-wish",
+      "title": "The Last Wish (The Witcher, Book 1)",
+      "blurb": "Short stories that introduce Geralt of Rivia, the monster hunter at the center of the Witcher series.",
+      "asin": "0316438960",
+      "url": "https://www.amazon.com/dp/0316438960",
+      "image": "https://m.media-amazon.com/images/I/91XznKcVzjL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "the-blade-itself",
+      "title": "The Blade Itself (The First Law Trilogy, Book 1)",
+      "blurb": "The first book of Joe Abercrombie's First Law trilogy, a darker fantasy with morally grey characters.",
+      "asin": "0316387312",
+      "url": "https://www.amazon.com/dp/0316387312",
+      "image": "https://m.media-amazon.com/images/I/91rZ+79tHwL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "mistborn-final-empire",
+      "title": "Mistborn (The Mistborn Saga, Book 1)",
+      "blurb": "Brandon Sanderson's Mistborn: a heist story in a world where ash falls and some people can burn metals for powers.",
+      "asin": "0765377136",
+      "url": "https://www.amazon.com/dp/0765377136",
+      "image": "https://m.media-amazon.com/images/I/81dM5-PSE3L._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "discworld-visual-biography",
+      "title": "Designing Terry Pratchett's Discworld: A Full-Color Visual Biography and Tribute",
+      "blurb": "A full-color look at three decades of Paul Kidby's art for Terry Pratchett's Discworld.",
+      "asin": "0063432420",
+      "url": "https://www.amazon.com/dp/0063432420",
+      "image": "https://m.media-amazon.com/images/I/91ei0b81WSL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "howls-moving-castle",
+      "title": "Howl's Moving Castle by Diana Wynne Jones",
+      "blurb": "A funny, warm fantasy about a cursed girl, a moving castle, and a wizard named Howl.",
+      "asin": "0061478784",
+      "url": "https://www.amazon.com/dp/0061478784",
+      "image": "https://m.media-amazon.com/images/I/81HnlgABCzL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under15",
+      "recipients": [
+        "teen",
+        "adult",
+        "new-reader"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "world-of-howl-box",
+      "title": "World of Howl Boxed Set",
+      "blurb": "Howl's Moving Castle, Castle in the Air, and House of Many Ways in one boxed set.",
+      "asin": "006344478X",
+      "url": "https://www.amazon.com/dp/006344478X",
+      "image": "https://m.media-amazon.com/images/I/812Ywg0RvoL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under50",
+      "recipients": [
+        "teen",
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "howls-moving-castle-deluxe",
+      "title": "Howl's Moving Castle Collector's Deluxe Edition",
+      "blurb": "A collector's deluxe edition of Howl's Moving Castle, made for gifting or collecting.",
+      "asin": "0063416468",
+      "url": "https://www.amazon.com/dp/0063416468",
+      "image": "https://m.media-amazon.com/images/I/81RqMuEGumL._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under25",
+      "recipients": [
+        "teen",
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "legends-lattes-graphic-novel",
+      "title": "Legends & Lattes: The Graphic Novel",
+      "blurb": "The graphic novel of Travis Baldree's gentle fantasy about an orc who retires from adventuring to open a coffee shop.",
+      "asin": "1984862316",
+      "url": "https://www.amazon.com/dp/1984862316",
+      "image": "https://m.media-amazon.com/images/I/81Jy9c+23-L._SL1500_.jpg",
+      "category": "books",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "teen"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "klune-collection",
+      "title": "TJ Klune Trade Paperback Collection (The House in the Cerulean Sea, Under the Whispering Door, In the Lives of Puppets)",
+      "blurb": "Three TJ Klune novels in one trade paperback collection.",
+      "asin": "1250907063",
+      "url": "https://www.amazon.com/dp/1250907063",
+      "image": "https://m.media-amazon.com/images/I/71Qn6If9hlL._SL1500_.jpg",
+      "category": "boxed-sets",
+      "priceBand": "under100",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "lotr-prancing-pony-stein",
+      "title": "Grupo Erik Lord of the Rings Prancing Pony Mug Stein Tankard",
+      "blurb": "A large, heavy Lord of the Rings stein inspired by the Prancing Pony tavern.",
+      "asin": "B09WYPWVBP",
+      "url": "https://www.amazon.com/dp/B09WYPWVBP",
+      "image": "https://m.media-amazon.com/images/I/714DzD909WL._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under50",
+      "recipients": [
+        "adult",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "lotr-fellowship-camper-mug",
+      "title": "Silver Buffalo Lord of the Rings Fellowship Map Ceramic Camper Mug, 20 oz",
+      "blurb": "A 20-ounce ceramic camper mug with a wax-resist Fellowship map design.",
+      "asin": "B0GQJJCDS6",
+      "url": "https://www.amazon.com/dp/B0GQJJCDS6",
+      "image": "https://m.media-amazon.com/images/I/71YHZGwIQwL._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under25",
+      "recipients": [
+        "adult",
+        "teen",
+        "superfan"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    },
+    {
+      "id": "ox-horn-drinking-horn",
+      "title": "Genuine Ox Horn Drinking Horn Mug with Stand",
+      "blurb": "A genuine ox-horn drinking horn with a stand.",
+      "asin": "B08ZLRH7J9",
+      "url": "https://www.amazon.com/dp/B08ZLRH7J9",
+      "image": "https://m.media-amazon.com/images/I/71X+H-HcQKL._AC_SL1500_.jpg",
+      "category": "merch",
+      "priceBand": "under25",
+      "recipients": [
+        "adult"
+      ],
+      "featured": false,
+      "authorFeatured": false,
+      "source": "Live Amazon product page opened 2026-12-04 (title, image and availability confirmed).",
+      "verified": true
+    }
+  ],
+  "guides": [
+    {
+      "slug": "lotr",
+      "title": "Gifts for someone who loved Lord of the Rings",
+      "dek": "Start with a set they can reread, then add a map, a licensed glass, or the illustrated edition if they already own a paperback.",
+      "products": [
+        "lotr-3-paperback",
+        "hobbit-lotr-boxed",
+        "the-hobbit",
+        "hobbit-lotr-alan-lee",
+        "art-of-lotr",
+        "atlas-tolkien",
+        "dictionary-tolkien",
+        "lotr-pint-glass",
+        "home-box-4",
+        "hobbit-lotr-pocket"
+      ]
+    },
+    {
+      "slug": "under-25",
+      "title": "Under $25 fantasy gifts",
+      "dek": "Small, useful, or a complete book they can start tonight. Bands are based on Amazon prices checked on December 2, 2026; always confirm the live price.",
+      "products": [
+        "furbidden-voyd",
+        "divergent-path",
+        "the-hobbit",
+        "lotr-3-paperback",
+        "his-dark-materials",
+        "heroes-of-olympus",
+        "dictionary-tolkien",
+        "atlas-tolkien",
+        "glocusent-clip-light",
+        "glocusent-neck-light",
+        "lux86-book-light",
+        "vfine-bookends",
+        "maxgear-bookends",
+        "acrylic-bookends",
+        "ciaraq-teal-dice",
+        "haxtec-metal-dice",
+        "ciaraq-182-dice",
+        "vyrana-dragon-bookmarks",
+        "dragon-sword-bookmark",
+        "heroes-feast"
+      ]
+    },
+    {
+      "slug": "teens",
+      "title": "Fantasy gifts for teens",
+      "dek": "Complete series they can finish, plus a few accessories that do not feel like homework.",
+      "products": [
+        "harry-potter-17",
+        "percy-jackson-5",
+        "heroes-of-olympus",
+        "trials-of-apollo",
+        "kane-chronicles",
+        "his-dark-materials",
+        "the-hobbit",
+        "lotr-3-paperback",
+        "wings-of-fire-gn",
+        "folk-of-the-air",
+        "ciaraq-teal-dice",
+        "vyrana-dragon-bookmarks",
+        "glocusent-clip-light",
+        "furbidden-voyd"
+      ]
+    },
+    {
+      "slug": "new-readers",
+      "title": "Gifts for a new fantasy reader",
+      "dek": "Shorter doors into the genre, complete trilogies, and a light or bookend if they are just building a shelf.",
+      "products": [
+        "the-hobbit",
+        "his-dark-materials",
+        "furbidden-voyd",
+        "lotr-3-paperback",
+        "percy-jackson-5",
+        "harry-potter-17",
+        "wings-of-fire-gn",
+        "glocusent-clip-light",
+        "vfine-bookends",
+        "kindle-32gb"
+      ]
+    },
+    {
+      "slug": "superfan",
+      "title": "Gifts for the fantasy superfan",
+      "dek": "Deluxe editions, reference shelves, a better e-reader, and a few objects that are not another paperback they already own.",
+      "products": [
+        "hobbit-lotr-alan-lee",
+        "art-of-lotr",
+        "home-box-4",
+        "atlas-tolkien",
+        "asoiaf-5",
+        "kindle-paperwhite",
+        "kindle-colorsoft",
+        "lotr-pint-glass",
+        "haxtec-metal-dice",
+        "heroes-feast",
+        "divergent-path",
+        "furbidden-voyd"
+      ]
+    },
+    {
+      "slug": "stocking-stuffers-for-fantasy-readers",
+      "title": "Stocking Stuffers for Fantasy Readers",
+      "dek": "Small fantasy gifts that fit in a stocking: bookmarks, page holders, a book light, dice, and a few short paperbacks.",
+      "products": [
+        "vyrana-dragon-bookmarks",
+        "dragon-sword-bookmark",
+        "cat-page-holder",
+        "walnut-page-holder",
+        "sticky-page-tabs",
+        "glocusent-clip-light",
+        "ciaraq-teal-dice",
+        "dragon-kindle-charm",
+        "last-unicorn",
+        "the-last-wish",
+        "the-hobbit",
+        "furbidden-voyd"
+      ],
+      "seo": {
+        "keyword": "stocking stuffers for fantasy readers",
+        "seoTitle": "Stocking Stuffers for Fantasy Readers | Page & Quest",
+        "metaDescription": "Stocking stuffers for fantasy readers: dragon bookmarks, thumb page holders, a clip-on book light, dice, and short fantasy paperbacks that fit a sock.",
+        "intro": [
+          "A good stocking stuffer for a fantasy reader is small, useful, and doesn't depend on knowing which books they already own. This list sticks to things that fit in a sock: bookmarks, page holders, a clip-on light, a dice set, and a few short paperbacks.",
+          "Every pick links to its Amazon page, where you can see the current price. We don't show prices here because they change."
+        ],
+        "picks": [
+          {
+            "id": "vyrana-dragon-bookmarks",
+            "why": "Four metal bookmarks in four elemental dragon designs, so one pack can cover a few readers or a few books in progress."
+          },
+          {
+            "id": "dragon-sword-bookmark",
+            "why": "A sword-and-dragon bookmark with a chain tassel that hangs out of the book, so the page is easy to find. It stays put in a hardcover."
+          },
+          {
+            "id": "cat-page-holder",
+            "why": "A 3.5-inch thumb holder that keeps the pages open for one-handed reading. The starry black cat shape is easy to tuck into a stocking."
+          },
+          {
+            "id": "walnut-page-holder",
+            "why": "A smooth wooden thumb holder that holds a book open with one hand, handy for reading with a cup of tea in the other. It works on thick and thin books."
+          },
+          {
+            "id": "sticky-page-tabs",
+            "why": "800 transparent, writable page tabs for flagging favorite lines or tracking names across a big series, without marking the pages."
+          },
+          {
+            "id": "glocusent-clip-light",
+            "why": "A rechargeable USB-C clip-on light with several colors and brightness levels, for the reader who keeps going after the lamp goes off."
+          },
+          {
+            "id": "ciaraq-teal-dice",
+            "why": "A full seven-piece polyhedral set in clear teal, with a bag. It is a quick gift for a new D&D player or anyone whose dice keep disappearing."
+          },
+          {
+            "id": "dragon-kindle-charm",
+            "why": "A small dragon charm that peeks over the edge of an e-reader. It is for the reader whose bookshelf lives on a Kindle."
+          },
+          {
+            "id": "last-unicorn",
+            "why": "A well-loved classic about a unicorn who learns she may be the last of her kind and goes looking for the others. It is short enough to read over a holiday weekend."
+          },
+          {
+            "id": "the-last-wish",
+            "why": "Short stories that introduce Geralt, the monster hunter from the Witcher games and show. It is a low-risk gift for a reader who knows him but hasn't read the books."
+          },
+          {
+            "id": "the-hobbit",
+            "why": "A gentle first trip into Middle-earth for a teen or a new reader, and a book many people read more than once."
+          },
+          {
+            "id": "furbidden-voyd",
+            "why": "Book One of The Gate of Nyandor, an all-cat fantasy where Sory'n fails her Assessment and walks a forbidden path through the Voyd. We feature it because this site is built around the series, and it's a way to give someone a fantasy they haven't seen before."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What are good stocking stuffers for fantasy readers?",
+            "a": "Small things a reader actually uses: dragon bookmarks, a thumb page holder, clip-on book light, transparent page tabs, a set of dice for tabletop fans, or a short fantasy paperback. They all fit in a stocking, and none depend on knowing which books the person already owns."
+          },
+          {
+            "q": "What if I don't know which fantasy books they have read?",
+            "a": "Choose a classic starting point such as The Hobbit or The Last Unicorn, or a short-story collection like The Last Wish. If you aren't sure, a bookmark or a book light is a safe choice because every reader can use one."
+          },
+          {
+            "q": "Are the prices on this page?",
+            "a": "No. Amazon prices change, so each Check price on Amazon button opens the live listing. Look at the price there before you buy."
+          },
+          {
+            "q": "Do you earn money from these links?",
+            "a": "Yes. As an Amazon Associate we earn from qualifying purchases. It doesn't change the price you pay, and we only list products that we confirmed exist on Amazon."
+          }
+        ],
+        "related": [
+          "gifts-for-dnd-players",
+          "gifts-for-fantasy-book-lovers",
+          "fantasy-gifts-for-men",
+          "under-25",
+          "new-readers",
+          "teens",
+          "superfan",
+          "lotr"
+        ]
+      }
+    },
+    {
+      "slug": "gifts-for-dnd-players",
+      "title": "Gifts for D&D Players",
+      "dek": "Core rulebooks, dice, a dice tray, and official cookbooks for a Dungeons & Dragons player or Dungeon Master.",
+      "products": [
+        "dnd-players-handbook-2024",
+        "dnd-dungeon-masters-guide-2024",
+        "dnd-monster-manual-2024",
+        "fizbans-treasury-of-dragons",
+        "haxtec-metal-dice",
+        "dragon-egg-dice",
+        "ciaraq-182-dice",
+        "forged-dice-tray",
+        "heroes-feast",
+        "heroes-feast-flavors",
+        "young-adventurers-box-1",
+        "furbidden-voyd"
+      ],
+      "seo": {
+        "keyword": "gifts for D&D players",
+        "seoTitle": "Gifts for D&D Players: Books, Dice & Table Gear",
+        "metaDescription": "Gifts for D&D players: 2024 core rulebooks, a dragon sourcebook, dice, a dice tray, and official cookbooks for a Dungeons & Dragons player or DM.",
+        "intro": [
+          "The best gift for a D&D player depends on their seat at the table. A new player needs rules and dice, a Dungeon Master needs the core books and a few tools, and the person who has everything usually wants something for the session itself.",
+          "This list covers all three. Each pick opens on Amazon, where you can check the current price."
+        ],
+        "picks": [
+          {
+            "id": "dnd-players-handbook-2024",
+            "why": "The core rulebook for the 2024 edition. A new player needs it first, and a long-time player may want the updated edition on the table."
+          },
+          {
+            "id": "dnd-dungeon-masters-guide-2024",
+            "why": "The 2024 guide to running the game, building adventures, and handing out treasure. A good gift for whoever is about to run a campaign, or already does."
+          },
+          {
+            "id": "dnd-monster-manual-2024",
+            "why": "The creature book a Dungeon Master picks up every session, with stat blocks and lore. Pair it with the Dungeon Master's Guide for a DM starter shelf."
+          },
+          {
+            "id": "fizbans-treasury-of-dragons",
+            "why": "A sourcebook that is entirely about dragons: lore, character options, and stat blocks. A natural fit for a table that ends up fighting or befriending one."
+          },
+          {
+            "id": "haxtec-metal-dice",
+            "why": "Seven antique-finish metal dice with a leather bag. They are heavier and more collectible than basic plastic sets."
+          },
+          {
+            "id": "dragon-egg-dice",
+            "why": "A seven-piece dice set that comes with a 3D-printed dragon egg, so it is a dice gift and a desk fidget in one."
+          },
+          {
+            "id": "ciaraq-182-dice",
+            "why": "Twenty-six complete seven-piece sets. They suit a Dungeon Master who hands dice to new players, or a group where everyone wants their own color."
+          },
+          {
+            "id": "forged-dice-tray",
+            "why": "A 14-inch double-sided tray with a removable neoprene mat. It keeps rolls on the table and quiets metal dice."
+          },
+          {
+            "id": "heroes-feast",
+            "why": "An official D&D cookbook from Ten Speed Press, for a group that eats together during sessions."
+          },
+          {
+            "id": "heroes-feast-flavors",
+            "why": "Another official D&D cookbook, with recipes inspired by the game's worlds. A good follow-up for a table that already owns the first one."
+          },
+          {
+            "id": "young-adventurers-box-1",
+            "why": "Four D&D guidebooks written for younger players, on monsters, warriors, dungeons, and wizards. A good way to bring a kid or teen to the table."
+          },
+          {
+            "id": "furbidden-voyd",
+            "why": "A fantasy novel for a player who likes an unusual setting and a hero who fails the test and keeps going. It is Book One of The Gate of Nyandor, an all-cat epic where Sory'n walks a forbidden path through the Voyd."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What do you give a D&D player who has everything?",
+            "a": "Something for the session rather than the character sheet: a dice tray, a better dice set, or an official cookbook for game night. A sourcebook for a theme the group enjoys, like dragons, also works."
+          },
+          {
+            "q": "What is the best gift for a new D&D player?",
+            "a": "The 2024 Player's Handbook and a dice set. For a younger player, the Young Adventurer's Collection is written for kids and teens."
+          },
+          {
+            "q": "What is a good gift for a Dungeon Master?",
+            "a": "The 2024 Dungeon Master's Guide and Monster Manual, since a DM uses both every session. A dice tray and a large dice set are useful extras."
+          },
+          {
+            "q": "Will these books match the current rules?",
+            "a": "The Player's Handbook, Dungeon Master's Guide, and Monster Manual listed here are the 2024 core rulebooks. Fizban's Treasury of Dragons was published for the earlier edition, so ask the Dungeon Master how they want to use it."
+          }
+        ],
+        "related": [
+          "stocking-stuffers-for-fantasy-readers",
+          "fantasy-gifts-for-men",
+          "gifts-for-fantasy-book-lovers",
+          "under-25",
+          "teens",
+          "superfan",
+          "new-readers",
+          "lotr"
+        ]
+      }
+    },
+    {
+      "slug": "fantasy-gifts-for-men",
+      "title": "Fantasy Gifts for Men",
+      "dek": "Epic series starters, Tolkien keepsakes, drinkware, and a Kindle for the dad, husband, or brother who likes fantasy.",
+      "products": [
+        "way-of-kings",
+        "eye-of-the-world",
+        "name-of-the-wind",
+        "mistborn-final-empire",
+        "the-blade-itself",
+        "the-last-wish",
+        "asoiaf-5",
+        "hobbit-lotr-alan-lee",
+        "kindle-paperwhite",
+        "lotr-pint-glass",
+        "lotr-prancing-pony-stein",
+        "ox-horn-drinking-horn",
+        "discworld-visual-biography",
+        "furbidden-voyd",
+        "divergent-path"
+      ],
+      "seo": {
+        "keyword": "fantasy gifts for men",
+        "seoTitle": "Fantasy Gifts for Men: Books, Mugs & More | Page & Quest",
+        "metaDescription": "Fantasy gifts for men and dads: epic series starters, a Kindle, Lord of the Rings drinkware, an illustrated Tolkien set, and a Discworld art book.",
+        "intro": [
+          "Fantasy gifts for men usually come down to two questions: does he read, and does he want a long series? This list has first books of big series for readers, and drinkware and keepsakes for the guy who prefers an object he will use.",
+          "Each pick opens on Amazon, where you can see the current price before you buy."
+        ],
+        "picks": [
+          {
+            "id": "way-of-kings",
+            "why": "The first book of Brandon Sanderson's Stormlight Archive, a big epic that suits a long winter break. The series is still being published."
+          },
+          {
+            "id": "eye-of-the-world",
+            "why": "Book 1 of The Wheel of Time, for the reader who likes to commit to a long series. The series is complete, so there is no waiting for the ending."
+          },
+          {
+            "id": "name-of-the-wind",
+            "why": "The first Kingkiller Chronicle novel, told as the hero's own account of his life. It fits a reader who likes strong narration and a slower pace."
+          },
+          {
+            "id": "mistborn-final-empire",
+            "why": "A heist story in a world where ash falls and a few people can burn metals for powers. It is Book 1 of a trilogy and a good starting point for Sanderson."
+          },
+          {
+            "id": "the-blade-itself",
+            "why": "The first of Joe Abercrombie's First Law trilogy, darker and funnier than most epics, with morally grey characters. A good choice for someone who has finished the classics."
+          },
+          {
+            "id": "the-last-wish",
+            "why": "Short stories that introduce Geralt, the monster hunter. A good entry for a man who knows the Witcher games or show but hasn't read the books."
+          },
+          {
+            "id": "asoiaf-5",
+            "why": "All five published A Song of Ice and Fire novels in one boxed set, for someone who wants a long political epic and will commit to it."
+          },
+          {
+            "id": "hobbit-lotr-alan-lee",
+            "why": "The illustrated Alan Lee box set, a keepsake for a Tolkien reader who already owns a reading copy."
+          },
+          {
+            "id": "kindle-paperwhite",
+            "why": "A waterproof 7-inch Kindle with a warm light, for the reader who reads in bed, in the bath, or on a flight."
+          },
+          {
+            "id": "lotr-pint-glass",
+            "why": "A 16-ounce pint glass laser-engraved with a map of Middle-earth, officially licensed. It gets used more often than a shelf piece."
+          },
+          {
+            "id": "lotr-prancing-pony-stein",
+            "why": "A large, heavy stein inspired by the Prancing Pony tavern, for a Tolkien fan who wants a proper mug."
+          },
+          {
+            "id": "ox-horn-drinking-horn",
+            "why": "A genuine ox-horn drinking horn with a stand. The stand matters, because a horn can't be set down on its own."
+          },
+          {
+            "id": "discworld-visual-biography",
+            "why": "A full-color look at Paul Kidby's three decades of art for Terry Pratchett's Discworld. Good for a Pratchett fan who has already read everything."
+          },
+          {
+            "id": "furbidden-voyd",
+            "why": "Book One of The Gate of Nyandor, an all-cat epic where Sory'n fails her Assessment and walks a forbidden path through the Voyd. It is a pick for a reader who has read the big names and wants something new."
+          },
+          {
+            "id": "divergent-path",
+            "why": "Book Two of The Gate of Nyandor, set in the sibling timestream where Sory'n passes the Assessment and another life bleeds into this one. It reads on its own, and it lands harder after Book One."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What are good fantasy gifts for dad?",
+            "a": "If he reads, start with the first book of a big series like The Wheel of Time or The Stormlight Archive, or a Kindle. If he doesn't read much, a Lord of the Rings mug, pint glass, or drinking horn is easier to use."
+          },
+          {
+            "q": "What should I get a man who hasn't read fantasy before?",
+            "a": "Pick a short, strong entry point such as The Hobbit, Mistborn, or The Last Wish, which is a book of short stories. Short stories are an easy way to try an author before committing to a series."
+          },
+          {
+            "q": "Which fantasy series is the best gift for a long break?",
+            "a": "The Wheel of Time is complete, so there is no waiting for the ending. The Stormlight Archive and The Kingkiller Chronicle are still unfinished, so mention that when you give them."
+          },
+          {
+            "q": "Are prices shown on this page?",
+            "a": "No. Amazon prices change, so each button opens the live Amazon listing. Check the price there before you buy."
+          }
+        ],
+        "related": [
+          "gifts-for-dnd-players",
+          "stocking-stuffers-for-fantasy-readers",
+          "gifts-for-fantasy-book-lovers",
+          "superfan",
+          "lotr",
+          "under-25",
+          "new-readers",
+          "teens"
+        ]
+      }
+    },
+    {
+      "slug": "gifts-for-fantasy-book-lovers",
+      "title": "Gifts for Fantasy Book Lovers",
+      "dek": "Cozy fantasy reads and the things that go with a long evening of reading: a blanket, tea, a light, and a Kindle.",
+      "products": [
+        "howls-moving-castle",
+        "world-of-howl-box",
+        "howls-moving-castle-deluxe",
+        "legends-lattes-graphic-novel",
+        "klune-collection",
+        "the-hobbit",
+        "sherpa-throw-blanket",
+        "herbal-tea-sampler",
+        "lotr-fellowship-camper-mug",
+        "glocusent-neck-light",
+        "kindle-paperwhite",
+        "book-sleeve-zip",
+        "furbidden-voyd"
+      ],
+      "seo": {
+        "keyword": "gifts for fantasy book lovers",
+        "seoTitle": "Gifts for Fantasy Book Lovers: Cozy Reading Picks",
+        "metaDescription": "Gifts for fantasy book lovers: cozy fantasy reads like Howl's Moving Castle and Legends & Lattes, plus a blanket, tea, a book light, and a Kindle.",
+        "intro": [
+          "A fantasy book lover who already owns a full shelf usually wants one of two things: a comforting new read, or something that makes reading time better. This list leans cozy, with warm fantasy novels and a few things for the reading chair.",
+          "Each pick opens on Amazon, where you can check the current price."
+        ],
+        "picks": [
+          {
+            "id": "howls-moving-castle",
+            "why": "A witch's curse, a moving castle, and a wizard named Howl, in a funny and warm story. It is a classic comfort read for a fantasy reader."
+          },
+          {
+            "id": "world-of-howl-box",
+            "why": "The boxed set with Howl's Moving Castle, Castle in the Air, and House of Many Ways, for the reader who finishes the first book and wants more."
+          },
+          {
+            "id": "howls-moving-castle-deluxe",
+            "why": "A collector's deluxe edition of the same story, for someone who already owns the paperback."
+          },
+          {
+            "id": "legends-lattes-graphic-novel",
+            "why": "The graphic novel of Travis Baldree's Legends & Lattes, about an orc who retires from adventuring to open a coffee shop. A gentle fantasy in picture form."
+          },
+          {
+            "id": "klune-collection",
+            "why": "Three TJ Klune novels in one collection: The House in the Cerulean Sea, Under the Whispering Door, and In the Lives of Puppets. Warm, magical stories for a reader who likes kindness in their fantasy."
+          },
+          {
+            "id": "the-hobbit",
+            "why": "A comfortable beginning with a hobbit who would rather stay in his armchair, and a classic for an evening read."
+          },
+          {
+            "id": "sherpa-throw-blanket",
+            "why": "A soft sherpa fleece throw for the couch or reading chair, for the reader who always has cold feet."
+          },
+          {
+            "id": "herbal-tea-sampler",
+            "why": "A sampler of nine herbal loose-leaf tea blends, so there is a different cup for each night of reading."
+          },
+          {
+            "id": "lotr-fellowship-camper-mug",
+            "why": "A 20-ounce ceramic camper mug printed with a Fellowship map, big enough for tea or cocoa during a long chapter."
+          },
+          {
+            "id": "glocusent-neck-light",
+            "why": "A neck light that lights the page without a lamp. It is useful for reading in bed or beside a partner who is sleeping."
+          },
+          {
+            "id": "kindle-paperwhite",
+            "why": "A waterproof 7-inch Kindle with a warm light, for the reader who takes a book into the bath."
+          },
+          {
+            "id": "book-sleeve-zip",
+            "why": "A padded zip sleeve that keeps a paperback or standard hardcover from getting bent or scratched in a bag."
+          },
+          {
+            "id": "furbidden-voyd",
+            "why": "A good next step when the comfort reads run out. Book One of The Gate of Nyandor is an all-cat fantasy where Sory'n fails her Assessment and walks a forbidden path through the Voyd."
+          }
+        ],
+        "faq": [
+          {
+            "q": "What are good gifts for fantasy book lovers?",
+            "a": "A new read that fits their taste, like Howl's Moving Castle or Legends & Lattes, plus something for reading time such as a blanket, tea, a book light, or a Kindle."
+          },
+          {
+            "q": "What is cozy fantasy?",
+            "a": "Cozy fantasy is gentler fantasy that focuses on comfort, friendship, and small stakes rather than large wars. Legends & Lattes and Howl's Moving Castle are two well-known examples."
+          },
+          {
+            "q": "What if they already own a lot of books?",
+            "a": "Skip the book and give something for reading time, like a blanket, tea, a neck light, or a book sleeve. If you do buy a book, a collector's edition of a favorite is safer than a new title."
+          },
+          {
+            "q": "Do you show prices?",
+            "a": "No. Amazon prices change, so each button opens the live Amazon listing. Check the price there before you buy."
+          }
+        ],
+        "related": [
+          "stocking-stuffers-for-fantasy-readers",
+          "gifts-for-dnd-players",
+          "fantasy-gifts-for-men",
+          "new-readers",
+          "superfan",
+          "under-25",
+          "teens",
+          "lotr"
+        ]
+      }
+    }
+  ]
+}
